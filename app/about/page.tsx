@@ -1,85 +1,85 @@
 import type { Metadata } from 'next';
-import { Seal } from '@/components/Seal';
-import { archive, me, site } from '@/data/site';
+import { me, projects, codeOf, site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'About',
   description: 'Huzaifa Imran designs and builds interfaces for security and SaaS products in Islamabad: research, flows, design systems and the production front end.',
 };
 
+// The record runs in time order along the route: the oldest station first.
+const stations = [...me.experience].reverse();
+const ZONE = ['zone-0', 'zone-1', 'zone-2', 'zone-3'];
+
 export default function About() {
   return (
-    <>
-      <header className="about__head" data-uv-zone>
-        <Seal className="hero__seal" seed={2.2} />
-        <div className="about__day">
-          <p className="mono red" data-reveal="fade" data-intro>No. HI 000002</p>
-          <h1 className="about__title display">
-            <span data-split="chars" data-intro>Keeper</span>
-            <span className="l2" data-split="chars" data-intro data-delay="0.12">of secrets</span>
+    <section className="survey survey--about" data-scene="about" aria-labelledby="about-title">
+      <div className="survey__stage" data-city-stage data-city={JSON.stringify(projects.map((q) => ({ code: codeOf(q), name: q.name, img: q.cover.src, href: `/work/${q.slug}`, parts: q.chapters.map((c) => c.name) })))}>
+        <header className="survey__copy about__head" data-survey-copy>
+          <h1 id="about-title" className="about__title display">
+            <span data-split="chars" data-intro>About</span>
+            <span className="l2" data-split="chars" data-intro data-delay="0.1">the builder</span>
           </h1>
-          <div className="about__kufi grid">
-            <p className="about__word" lang="ar" data-reveal="fade" data-intro data-delay="0.3" data-torch-home>حذيفة</p>
-            <p className="about__story" data-split="lines" data-intro data-delay="0.4">{me.name}</p>
+          <div className="about__name">
+            <p className="about__ar" lang="ar" data-reveal="fade" data-intro data-delay="0.3">عمران</p>
+            <p className="about__story" data-split="lines" data-intro data-delay="0.35">{me.name}</p>
           </div>
-        </div>
-        <div className="uv" data-uv-layer aria-hidden="true">
-          <Seal className="uv__seal" seed={2.2} tone="uv" />
-          <span className="uv__kufi glow">صاحب السر</span>
-          <p className="uv__note"><span className="glow-2">Sahib al-sirr.</span> The one trusted with what others cannot be told.</p>
-        </div>
-      </header>
-
-      <section className="bio wrap grid" aria-labelledby="bio-title">
-        <h2 id="bio-title">In short</h2>
-        <div className="bio__text">
-          <p data-split="lines">{me.intro}</p>
-          <p data-reveal="up">{me.about}</p>
-        </div>
-      </section>
-
-      <section className="skills wrap grid" aria-labelledby="skills-title">
-        <h2 id="skills-title">What I do</h2>
-        <div className="skills__list">
+        </header>
+        <div className="survey__scrim" aria-hidden="true" />
+        <div className="marks" aria-hidden="true">
           {me.skills.map((s, i) => (
-            <div key={s.name} data-reveal="up" data-delay={String(i * 0.06)}>
-              <h3>{s.name}</h3>
-              <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
-            </div>
+            <span key={s.name} className={`mark mark--zone mark--z${i} is-off`} data-anchor={ZONE[i]} data-zone={i}>
+              <span className="mark__text"><b>{s.name}</b>{s.items.length} disciplines</span>
+            </span>
+          ))}
+          {stations.map((e, i) => (
+            <span key={e.who + e.when} className="mark mark--key mark--stop is-off" data-anchor={`stop-${i}`}>
+              <span className="mark__dot" />
+              <span className="mark__text"><b>{e.who}</b>{e.when}</span>
+            </span>
           ))}
         </div>
-      </section>
+        <div className="tip" data-tip aria-hidden="true"><b /><span className="tip__note" /><span className="tip__act" /></div>
+        <div className="survey__hint" aria-hidden="true">
+          <span className="survey__tick" />
+          <span>Scroll to walk the city</span>
+          <span className="readout" data-readout />
+        </div>
+      </div>
 
-      <section className="record wrap grid" aria-labelledby="record-title">
-        <h2 id="record-title">Record</h2>
-        <ol>
-          {me.experience.map((e) => (
-            <li key={e.who + e.when}><span>{e.when}</span><b>{e.who}</b><span>{e.what}</span><span className="muted">{e.note}</span></li>
-          ))}
-        </ol>
-      </section>
+      <div className="sheets">
+        <article className="chapter chapter--bio" data-chapter="bio" aria-labelledby="ch-bio">
+          <h2 id="ch-bio" className="chapter__title">In short</h2>
+          <p>{me.intro}</p>
+          <p className="chapter__aside">{me.about}</p>
+        </article>
 
-      <section className="archive wrap grid" aria-labelledby="archive-title">
-        <h2 id="archive-title">Archive</h2>
-        <p className="archive__intro">
-          Twenty-eight products where the engineering led and the interface followed: platforms, dashboards, Web3 and e-commerce. Live links open the real thing.
-        </p>
-        <ol>
-          {archive.map((a) => (
-            <li key={a.name}>
-              <b>{a.name}</b>
-              <span>{a.kind}</span>
-              <span className="muted">{a.note}</span>
-              {a.live ? (
-                <a href={a.live} target="_blank" rel="noopener noreferrer">Visit<span className="sr-only"> {a.name} (opens in a new tab)</span></a>
-              ) : (
-                <span className="muted" style={{ justifySelf: 'end' }}>Private</span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
+        <article className="chapter chapter--zones" data-chapter="zones" aria-labelledby="ch-zones">
+          <h2 id="ch-zones" className="chapter__title">Zoning: what I do</h2>
+          <p className="chapter__aside">Four districts of the plan, one per discipline. Point at one to read it.</p>
+          <ul className="zones">
+            {me.skills.map((s, i) => (
+              <li key={s.name} className={`zones__item zones__item--z${i}`} data-zone-item={i} tabIndex={0}>
+                <h3><i aria-hidden="true" />{s.name}</h3>
+                <p>{s.items.join(', ')}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="chapter chapter--route" data-chapter="route" aria-labelledby="ch-route">
+          <h2 id="ch-route" className="chapter__title">The route so far</h2>
+          <ol className="stations">
+            {stations.map((e, i) => (
+              <li key={e.who + e.when} data-station={i}>
+                <span className="stations__when">{e.when}</span>
+                <b>{e.who}</b>
+                <span className="stations__what">{e.what}. {e.note}.</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'AboutPage', url: `${site.url}/about`, name: `About ${site.name}` }).replace(/</g, '\\u003c') }} />
-    </>
+    </section>
   );
 }

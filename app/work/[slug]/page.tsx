@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Arrow } from '@/components/Arrow';
 import { Film, HeroVideo } from '@/components/Film';
-import { bySlug, nextOf, projects, site } from '@/data/site';
+import { LocMap } from '@/components/Plan';
+import { bySlug, codeOf, nextOf, projects, rowName, site } from '@/data/site';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,12 +25,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+// One picture per part of the page: the capture whose caption names the part, else the captures in page order.
+function partImages(p: (typeof projects)[number]) {
+  const pool = [p.hero, ...p.gallery];
+  const key = (t: string) => t.toLowerCase().replace(/^the\s+/, '').trim();
+  const n = p.chapters.length;
+  return p.chapters.map((c, k) => {
+    const word = key(c.name);
+    const hit = pool.find((g) => g.alt.startsWith(`${c.n},`) || g.alt.toLowerCase().includes(word));
+    if (hit) return hit.src;
+    return pool[Math.round((k * (pool.length - 1)) / Math.max(1, n - 1))].src;
+  });
+}
+
 export default async function Work({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) notFound();
   const next = nextOf(p.slug);
-  const series = p.series === 'A' ? 'Series A, security products' : 'Series B, client work';
+  const code = codeOf(p);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -41,71 +56,103 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
   };
 
   return (
-    <article className="case">
-      <header className="case__head" data-uv-zone>
-        <div className="case__day">
-          <div className="case__top grid">
-            <p className="case__serial mono" data-reveal="fade" data-intro>
-              <b>No. {p.serial}</b>
-              {series}
-            </p>
-            <Link href="/#series" className="case__back link" data-label="The series">All case studies</Link>
-          </div>
+    <article className="case" data-case>
+      {/* The site view: one city behind the page, seen at the top and on the way to the next plot. */}
+      <div
+        className="site"
+        data-site
+        data-index={projects.indexOf(p)}
+        data-next={projects.indexOf(next)}
+        data-case-data={JSON.stringify({ code, problem: p.challenge, palette: p.palette.map((c) => c.hex), chapters: p.chapters.map((c) => c.name), nums: p.chapters.map((c) => c.n), parts: partImages(p), gallery: p.gallery.map((g) => g.src), alts: p.gallery.map((g) => g.alt) })}
+        data-city={JSON.stringify(projects.map((q) => ({ code: codeOf(q), name: q.name, img: q.cover.src, href: `/work/${q.slug}`, parts: q.chapters.map((c) => c.name) })))}
+      >
+        <div className="marks" aria-hidden="true">
+          <span className="mark mark--key mark--here is-off" data-anchor="here">
+            <span className="mark__dot" />
+            <span className="mark__text"><b>{code}, this plot</b>{p.kind}</span>
+          </span>
+          <span className="mark mark--key mark--open is-off" data-anchor="next">
+            <span className="mark__dot" />
+            <span className="mark__text"><b>{codeOf(next)}, {next.name}</b>The next plot</span>
+          </span>
+          {p.chapters.slice(0, 8).map((c, k) => (
+            <span key={c.n + c.name} className="mark mark--key is-off" data-anchor={`ck-${k}`}>
+              <span className="mark__dot" />
+              <span className="mark__text"><b>{c.n} {c.name}</b>{c.note}</span>
+            </span>
+          ))}
+        </div>
+        <div className="tip" data-tip aria-hidden="true"><b /><span className="tip__note" /><span className="tip__act" /></div>
+      </div>
+      <header className="case__head wrap" data-scene-copy>
+        <div className="case__top">
+          <Link href="/" className="back" data-label="Plan">
+            <Arrow dir="left" />
+            <span>All plots</span>
+          </Link>
+          <p className="case__row" data-reveal="fade" data-intro>{rowName[p.series]}</p>
+        </div>
+        <div className="case__titling">
+          <p className="case__code display" aria-hidden="true" data-reveal="fade" data-intro>{code}</p>
           <h1 className="case__title display">
-            <span data-split="chars" data-intro>{p.title[0]}</span>
-            {p.title[1] && <span className="l2" data-split="chars" data-intro data-delay="0.12">{p.title[1]}</span>}
+            <span data-split="chars" data-intro data-delay="0.08">{p.title[0]}</span>
+            {p.title[1] && <span className="l2" data-split="chars" data-intro data-delay="0.16">{p.title[1]}</span>}
           </h1>
-          <div className="case__intro grid">
-            <p className="case__lede" data-split="lines" data-intro data-delay="0.3">{p.lede}</p>
-            <dl className="meta" data-reveal="fade" data-intro data-delay="0.5">
+        </div>
+        <div className="case__intro grid">
+          <p className="case__lede" data-split="lines" data-intro data-delay="0.3">{p.lede}</p>
+          <div className="titleblock" data-reveal="fade" data-intro data-delay="0.45">
+            <LocMap current={p} />
+            <dl className="meta">
+              <div><dt>Address</dt><dd>{code}</dd></div>
               <div><dt>Kind</dt><dd>{p.kind}</dd></div>
               <div><dt>Year</dt><dd>{p.year}</dd></div>
               <div><dt>Role</dt><dd>{p.role}</dd></div>
               <div><dt>Built with</dt><dd>{p.stack}</dd></div>
-              {p.live && <div><dt>Live</dt><dd><a href={p.live} target="_blank" rel="noopener noreferrer">Visit the site<span className="sr-only"> (opens in a new tab)</span></a></dd></div>}
+              {p.live && <div><dt>Live</dt><dd><a href={p.live} target="_blank" rel="noopener noreferrer" className="link">Visit the site<span className="sr-only"> (opens in a new tab)</span></a></dd></div>}
               {p.type && <div><dt>Type</dt><dd>{p.type}</dd></div>}
             </dl>
           </div>
         </div>
-        <div className="uv" data-uv-layer aria-hidden="true">
-          <span className="uv__kufi glow-2">{p.serial}</span>
-          <p className="uv__note">
-            <span className="glow">{p.facts[0] ? `${p.facts[0].value}: ${p.facts[0].label}.` : p.kind + '.'}</span>{' '}
-            {p.facts[1] ? `${p.facts[1].value}: ${p.facts[1].label}.` : `Captured from the live site, ${p.year}.`}
-          </p>
-        </div>
       </header>
 
-      <div className="case__hero" {...(p.heroVideo ? { 'data-reveal': 'clip', 'data-intro': '', 'data-delay': '0.2' } : {})}>
-        {p.heroVideo ? (
-          <HeroVideo src={p.heroVideo} poster={p.hero.src} alt={`Screen recording: ${p.hero.alt}`} />
-        ) : (
-          <figure data-gl data-gl-instant>
+      <div className="case__body">
+      <div className="case__sheets">
+      <figure className="markaz wrap" data-reveal="clip" data-intro data-delay="0.2">
+        <div className="markaz__frame">
+          {p.heroVideo ? (
+            <HeroVideo src={p.heroVideo} poster={p.hero.src} alt={`Screen recording: ${p.hero.alt}`} />
+          ) : (
             <Image src={p.hero.src} alt={p.hero.alt} width={1440} height={900} sizes="100vw" loading="eager" fetchPriority="high" />
-          </figure>
-        )}
-      </div>
-
-      <section className="brief wrap grid" aria-label="Brief">
-        <div className="brief__label"><span>01</span><h2>The problem</h2></div>
-        <p className="brief__text" data-split="lines">{p.challenge}</p>
-        <div className="brief__label"><span>02</span><h2>The idea</h2></div>
-        <div className="brief__body">
-          {p.solution.map((s, i) => <p key={i} data-reveal="up" data-delay={String(i * 0.08)}>{s}</p>)}
+          )}
         </div>
+        <figcaption><b>{code}, markaz</b><span>{p.hero.alt}</span></figcaption>
+      </figure>
+
+      <section className="sub wrap grid" aria-labelledby="s1" data-chapter="problem">
+        <p className="sub__code">{code}/1</p>
+        <h2 id="s1" className="sub__title">The problem</h2>
+        <p className="sub__lead" data-split="lines">{p.challenge}</p>
       </section>
 
-      {p.facts.length > 0 && (
-        <section className="facts facts--case wrap grid" aria-label="In numbers">
-          {p.facts.map((f, i) => (
-            <div className="fact" key={f.label} data-reveal="up" data-delay={String(i * 0.06)}><b>{f.value}</b><span>{f.label}</span></div>
-          ))}
-        </section>
-      )}
+      <section className="sub wrap grid" aria-labelledby="s2" data-chapter="idea">
+        <p className="sub__code">{code}/2</p>
+        <h2 id="s2" className="sub__title">The idea</h2>
+        <div className="sub__body">
+          {p.solution.map((s, i) => <p key={i} data-reveal="up" data-delay={String(i * 0.06)}>{s}</p>)}
+        </div>
+        {p.facts.length > 0 && (
+          <dl className="figures">
+            {p.facts.map((f, i) => (
+              <div key={f.label} data-reveal="up" data-delay={String(i * 0.05)}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+            ))}
+          </dl>
+        )}
+      </section>
 
       {p.chapters.length > 0 && (
-        <section className="chapters wrap grid" aria-labelledby="chapters-title">
-          <h2 id="chapters-title">How the page reads</h2>
+        <section className="chapters wrap grid" aria-labelledby="chapters-title" data-chapter="reads">
+          <h2 id="chapters-title" className="sub__title">How the page reads</h2>
           <ol>
             {p.chapters.map((c) => (
               <li key={c.n + c.name}><span>{c.n}</span><b>{c.name}</b><span>{c.note}</span></li>
@@ -114,35 +161,32 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         </section>
       )}
 
-      <section className="plates wrap" data-uv-zone aria-labelledby="plates-title">
+      <section className="plates wrap" aria-labelledby="s3" data-chapter="plates">
         <div className="plates__head grid">
-          <h2 id="plates-title">Plates</h2>
-          <p>Captures of the shipped interface, engraved. The torch, or a hover, shows each one in its real colors.</p>
+          <p className="sub__code">{code}/3</p>
+          <h2 id="s3" className="sub__title">Plates</h2>
+          <p>Captures of the shipped interface.</p>
+          <p className="plates__now" data-plate-now aria-live="polite" />
         </div>
-        <div className="plates__grid grid">
-          {p.gallery.map((g, i) => (
-            <figure className="plate" key={g.src}>
-              <figure data-gl>
-                <Image src={g.src} alt={g.alt} width={1600} height={1000} sizes="(max-width: 767px) 100vw, 55vw" />
-              </figure>
-              <figcaption><span className="mono">{String(i + 1).padStart(2, '0')}</span><span>{g.alt}</span></figcaption>
+        <div className="plates__grid">
+          {p.gallery.map((g) => (
+            <figure className="plate" key={g.src} data-reveal="clip">
+              <Image src={g.src} alt={g.alt} width={1600} height={1000} sizes="(max-width: 767px) 100vw, 60vw" />
+              <figcaption>{g.alt}</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      {p.films.length > 0 && (
-        <section className="films wrap grid" aria-labelledby="films-title">
-          <h2 id="films-title">Launch film</h2>
-          <div className="films__list">
+      <section className="sub wrap grid" aria-labelledby="s4" data-chapter="colours">
+        <p className="sub__code">{code}/4</p>
+        <h2 id="s4" className="sub__title">{p.films.length ? 'Film and colours' : 'Colours'}</h2>
+        {p.films.length > 0 && (
+          <div className="films">
             {p.films.map((f) => <Film key={f.src} {...f} />)}
           </div>
-        </section>
-      )}
-
-      <section className="swatches wrap grid" aria-labelledby="palette-title">
-        <h2 id="palette-title">The product&apos;s inks</h2>
-        <ul className="swatches__list">
+        )}
+        <ul className="swatches">
           {p.palette.map((c) => (
             <li className="swatch" key={c.hex}><i style={{ background: c.hex }} /><span>{c.name}</span><code>{c.hex}</code></li>
           ))}
@@ -150,15 +194,20 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         {p.study && <p className="study">{p.study}</p>}
       </section>
 
-      <Link href={`/work/${next.slug}`} className="next wrap" data-label={next.name}>
-        <div className="next__inner grid">
-          <span className="next__label mono"><span className="red">Next note, {next.serial}</span></span>
-          <span className="next__name display">{next.name}</span>
-          <figure data-gl>
-            <Image src={next.cover.src} alt="" width={1600} height={1000} sizes="(max-width: 767px) 100vw, 33vw" />
-          </figure>
+      </div>
+      </div>
+      <section className="route" data-route aria-label="The next plot">
+        <div className="route__stage">
+          <p className="route__readout" aria-hidden="true"><span data-readout /></p>
+          <Link href={`/work/${next.slug}`} className="next wrap" data-label={`${codeOf(next)} ${next.name}`} data-sector-index={projects.indexOf(next)} data-preview={next.cover.src}>
+            <span className="next__label">Next plot, {codeOf(next)}</span>
+            <span className="next__name display">{next.name}<Arrow /></span>
+            <span className="next__plot">
+              <Image src={next.cover.src} alt="" width={1600} height={1000} sizes="(max-width: 767px) 100vw, 40vw" />
+            </span>
+          </Link>
         </div>
-      </Link>
+      </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </article>
   );

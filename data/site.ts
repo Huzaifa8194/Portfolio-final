@@ -676,37 +676,38 @@ export const projects: Project[] = [
   },
 ];
 
-export type ArchiveItem = { name: string; kind: string; note: string; live?: string };
+/** img: the live site's first screen, captured from the site itself (December 2026). */
+export type ArchiveItem = { name: string; kind: string; note: string; live?: string; img?: string };
 
 export const archive: ArchiveItem[] = [
-  { name: 'Law And Bar', kind: 'Legal education LMS', note: 'Sign up, course delivery and subscription screens.', live: 'https://www.lawandbar.com/' },
-  { name: 'SQE Portal', kind: 'Exam preparation', note: 'The SQE portal for Law And Bar.', live: 'https://sqe-portal-lawandbar.vercel.app/' },
-  { name: 'OnCue Logistics', kind: 'Marketing website', note: 'Designed and developed end to end.', live: 'https://oncuelogistics.com/' },
-  { name: 'iWrity', kind: 'Author SaaS', note: 'Author and reader matching, reviews, Stripe billing.', live: 'https://www.iwrity.com/' },
-  { name: 'BestCarEvents', kind: 'Automotive platform', note: 'Event discovery, directory filters, marketplace listings.', live: 'https://www.bestcarevents.com/' },
-  { name: 'Si3 & Si Her', kind: 'Web3 ecosystem', note: 'Community directory and DAO governance with IPFS and ENS.', live: 'https://www.si3.space/' },
+  { name: 'Law And Bar', kind: 'Legal education LMS', note: 'Sign up, course delivery and subscription screens.', live: 'https://www.lawandbar.com/', img: '/archive/law-and-bar.jpg' },
+  { name: 'SQE Portal', kind: 'Exam preparation', note: 'The SQE portal for Law And Bar.', live: 'https://sqe-portal-lawandbar.vercel.app/', img: '/archive/sqe-portal.jpg' },
+  { name: 'OnCue Logistics', kind: 'Marketing website', note: 'Designed and developed end to end.', live: 'https://oncuelogistics.com/', img: '/archive/oncue-logistics.jpg' },
+  { name: 'iWrity', kind: 'Author SaaS', note: 'Author and reader matching, reviews, Stripe billing.', live: 'https://www.iwrity.com/', img: '/archive/iwrity.jpg' },
+  { name: 'BestCarEvents', kind: 'Automotive platform', note: 'Event discovery, directory filters, marketplace listings.', live: 'https://www.bestcarevents.com/', img: '/archive/bestcarevents.jpg' },
+  { name: 'Si3 & Si Her', kind: 'Web3 ecosystem', note: 'Community directory and DAO governance with IPFS and ENS.', live: 'https://www.si3.space/', img: '/archive/si3-and-si-her.jpg' },
   { name: 'TrueVin', kind: 'Vehicle lookup', note: 'Lookup screens on Lambda and DynamoDB, 1,000+ records.' },
-  { name: 'Mayvn', kind: 'AI marketing SaaS', note: 'Generate, review and manage content through LLM pipelines.', live: 'https://mayvn.vercel.app/' },
+  { name: 'Mayvn', kind: 'AI marketing SaaS', note: 'Generate, review and manage content through LLM pipelines.', live: 'https://mayvn.vercel.app/', img: '/archive/mayvn.jpg' },
   { name: 'Nordic Relocators', kind: 'Immigration platform', note: 'Multilingual pages and document submission flows.' },
-  { name: 'TAD Token', kind: 'ERC-4626 vault', note: 'Wallet connection, deposit and withdraw on Polygon.', live: 'https://tad-vault.vercel.app/' },
+  { name: 'TAD Token', kind: 'ERC-4626 vault', note: 'Wallet connection, deposit and withdraw on Polygon.', live: 'https://tad-vault.vercel.app/', img: '/archive/tad-token.jpg' },
   { name: 'Oracle Grupo', kind: 'Business dashboard', note: 'Real time reporting for metrics and equipment data.' },
   { name: 'Million Dollar Crypto Homepage', kind: 'Web3 platform', note: 'An ad grid of 1,000+ spaces with on-chain purchases.' },
   { name: 'The Menu Portal', kind: 'Membership platform', note: 'Vendor portals, vouchers, wallet and admin panels.', live: 'https://themenuportal.co.za/' },
   { name: 'EAT APP', kind: 'Restaurant platform', note: 'Discovery, QR ordering, loyalty and merchant screens.' },
-  { name: 'Brandit Labs', kind: 'Agency platform', note: 'Front end, design system and client showcases.', live: 'https://brandit-lab.com/' },
-  { name: 'PLHH', kind: 'DAO and metaverse', note: 'Land allocation, voting and wallet connection.', live: 'https://plhh.world/' },
+  { name: 'Brandit Labs', kind: 'Agency platform', note: 'Front end, design system and client showcases.', live: 'https://brandit-lab.com/', img: '/archive/brandit-labs.jpg' },
+  { name: 'PLHH', kind: 'DAO and metaverse', note: 'Land allocation, voting and wallet connection.', live: 'https://plhh.world/', img: '/archive/plhh.jpg' },
   { name: 'DecimalsRebuilt', kind: 'NFT platform', note: 'Minting with whitelist checks on ERC-721A.' },
   { name: 'Toolvio', kind: 'Enterprise management', note: 'Offline first sync, audit logs and version rollback.' },
-  { name: 'Depend AI', kind: 'AI consultancy', note: 'Responsive pages and interactive service workflows.', live: 'https://www.depend.ai/' },
+  { name: 'Depend AI', kind: 'AI consultancy', note: 'Responsive pages and interactive service workflows.', live: 'https://www.depend.ai/', img: '/archive/depend-ai.jpg' },
   { name: 'Aegean Taxi', kind: 'Transport booking', note: 'Booking and dispatch with flight status and messaging.' },
   { name: 'Cross Road Adventures', kind: 'Tourism platform', note: 'Expedition booking, itineraries and admin dashboards.', live: 'https://crossroadsadventure.earth/' },
-  { name: 'Sweden Relocators', kind: 'Relocation platform', note: 'Client onboarding and permit status tracking.', live: 'https://swedenrelocators.se/' },
+  { name: 'Sweden Relocators', kind: 'Relocation platform', note: 'Client onboarding and permit status tracking.', live: 'https://swedenrelocators.se/', img: '/archive/sweden-relocators.jpg' },
   { name: 'Contiamo', kind: 'Analytics platform', note: 'Front end modernisation, 40% faster.' },
-  { name: 'Steth', kind: 'E-commerce', note: 'Storefront, browsing, persistent cart and checkout.', live: 'https://www.stethset.com/' },
-  { name: 'WiScribbles', kind: 'Online notary', note: 'WebRTC notary sessions, signatures and Stripe.', live: 'https://wiscribbles.com/en' },
-  { name: 'Talent Job Seeker', kind: 'Blockchain talent', note: 'Verified profiles and skill badges on IPFS.', live: 'https://talenttest.skillsphere.pro/' },
-  { name: 'Keys With Kimolyn', kind: 'Real estate', note: 'Property search and a mortgage calculator.', live: 'https://keyswithkimolyn.com/' },
-  { name: 'The Wild Guardians', kind: 'Web3 gaming', note: 'Staking, NFT marketplace and token rewards.', live: 'https://thewildguardians.netlify.app/' },
+  { name: 'Steth', kind: 'E-commerce', note: 'Storefront, browsing, persistent cart and checkout.', live: 'https://www.stethset.com/', img: '/archive/steth.jpg' },
+  { name: 'WiScribbles', kind: 'Online notary', note: 'WebRTC notary sessions, signatures and Stripe.', live: 'https://wiscribbles.com/en', img: '/archive/wiscribbles.jpg' },
+  { name: 'Talent Job Seeker', kind: 'Blockchain talent', note: 'Verified profiles and skill badges on IPFS.', live: 'https://talenttest.skillsphere.pro/', img: '/archive/talent-job-seeker.jpg' },
+  { name: 'Keys With Kimolyn', kind: 'Real estate', note: 'Property search and a mortgage calculator.', live: 'https://keyswithkimolyn.com/', img: '/archive/keys-with-kimolyn.jpg' },
+  { name: 'The Wild Guardians', kind: 'Web3 gaming', note: 'Staking, NFT marketplace and token rewards.', live: 'https://thewildguardians.netlify.app/', img: '/archive/the-wild-guardians.jpg' },
 ];
 
 export const me = {
@@ -715,7 +716,7 @@ export const me = {
   about:
     'I design and build digital products end to end: user flows and information architecture first, then wireframes, prototypes, a design system and the production front end. Over two years that has meant more than thirty products for clients in security, SaaS, legal tech, e-commerce, AI and Web3.',
   name:
-    'Huzaifa is the Urdu spelling of Hudhayfah. Hudhayfah ibn al-Yaman, a companion of the Prophet, is remembered as sahib al-sirr: the keeper of the secret. I design for a security company, so this site is printed like a banknote. Most of it reads in plain light. The rest shows under the torch.',
+    'Imran comes from the Arabic ʿumrān: building, settling land, making a place where people live. Islamabad, where I work, was drawn on paper before it was built: lettered rows of square sectors, each split into four quarters around a market at its centre, with green belts between them. This site borrows that plan. Every project is a plot with an address.',
   skills: [
     { name: 'UX design', items: ['User research', 'User flows', 'Information architecture', 'Wireframing', 'Usability testing', 'Journey mapping'] },
     { name: 'UI and visual', items: ['High fidelity prototypes', 'Design systems', 'Component libraries', 'Typography', 'Layout and grids', 'Accessibility'] },
@@ -733,3 +734,6 @@ export const me = {
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 export const nextOf = (slug: string) => projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];
+/** Plot address on the plan: series letter is the row, the serial's number is the sector. */
+export const codeOf = (p: Project) => `${p.series}-${Number(p.serial.slice(1))}`;
+export const rowName = { A: 'Row A, 2026: security products for DigiInn360', B: 'Row B, 2024/25: client sites' } as const;

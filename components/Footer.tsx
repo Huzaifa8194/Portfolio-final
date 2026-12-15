@@ -1,16 +1,20 @@
 import { site } from '@/data/site';
-import { Seal } from './Seal';
+import { Arrow } from './Arrow';
 
 export function Footer() {
   return (
-    <footer className="foot" data-uv-zone>
-      <div className="foot__day">
-        <Seal className="foot__seal" seed={3.1} />
-        <p className="foot__kicker">Working on something hard to explain? Security, SaaS, a dashboard nobody reads. Send it over.</p>
-        <p className="foot__cta display">
-          <a href={`mailto:${site.email}`} className="flood" data-magnetic="0.08">Email me<span className="arrow" aria-hidden="true">↗</span></a>
+    <footer className="foot">
+      <div className="belt" aria-hidden="true" />
+      <div className="foot__inner wrap">
+        <p className="foot__lead" data-split="lines">Have a product that is hard to explain? Security, SaaS, a dashboard nobody reads. Send me the brief.</p>
+        <p className="foot__cta">
+          <a href={`mailto:${site.email}`} className="pill pill--big" data-magnetic="0.06">
+            <span className="pill__fill" aria-hidden="true" />
+            <span className="pill__text">Email me</span>
+            <Arrow dir="up-right" />
+          </a>
+          <a href={`mailto:${site.email}`} className="link foot__mail">{site.email}</a>
         </p>
-        <p className="foot__mail"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
         <div className="foot__bottom grid">
           <div>
             <h2>Elsewhere</h2>
@@ -20,25 +24,18 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h2>Printed in</h2>
+            <h2>Based in</h2>
             <p>{site.place}<br /><span className="muted">{site.coords}</span></p>
           </div>
           <div>
             <h2>Colophon</h2>
-            <p>Set in Panchang and Switzer, serials in Martian Mono, hidden ink in Reem Kufi.</p>
+            <p>Set in Archivo and Switzer, with Reem Kufi for one word. The plan follows Islamabad&apos;s sector grid.</p>
           </div>
           <div>
             <h2>Built with</h2>
-            <p>Next.js, GSAP, Lenis and OGL. © 2026 {site.name}.</p>
+            <p>Next.js, GSAP and Lenis. © 2026 {site.name}.</p>
           </div>
         </div>
-      </div>
-      <div className="uv" data-uv-layer aria-hidden="true">
-        <Seal className="uv__seal" seed={3.1} tone="uv" />
-        <span className="uv__kufi glow-2">حذيفة</span>
-        <p className="uv__note">
-          <span className="glow">If you can read this, the torch works.</span> The inbox works too.
-        </p>
       </div>
     </footer>
   );

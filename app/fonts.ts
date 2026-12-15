@@ -1,15 +1,8 @@
 import localFont from 'next/font/local';
-import { Martian_Mono, Reem_Kufi } from 'next/font/google';
+import { Archivo, Reem_Kufi } from 'next/font/google';
 
-// Display: Panchang, an ultra-wide grotesk with the stance of banknote lettering.
-export const display = localFont({
-  src: [
-    { path: '../fonts/panchang-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: '../fonts/panchang-800-normal.woff2', weight: '800', style: 'normal' },
-  ],
-  variable: '--font-display',
-  display: 'swap',
-});
+// Display and plan lettering: Archivo, variable in width, set expanded like drawing titles.
+export const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 
 // Text and UI: Switzer.
 export const text = localFont({
@@ -22,8 +15,5 @@ export const text = localFont({
   display: 'swap',
 });
 
-// Serial numbers, microprint and data.
-export const mono = Martian_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono', display: 'swap' });
-
-// The hidden ink: the name in Arabic, in a geometric Kufi.
+// The one Arabic word on the site: عمران.
 export const kufi = Reem_Kufi({ subsets: ['arabic'], weight: ['600'], variable: '--font-kufi', display: 'swap', preload: false });

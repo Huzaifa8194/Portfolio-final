@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { boot, cleanup, enter, leave, onPage, scrollToTarget, type PageFn } from './index';
 
 /** Last clicked internal link, so the transition can name where it is going. */
-export const navIntent = { label: '', x: 0, y: 0 };
+export const navIntent = { label: '', x: 0, y: 0, img: '', rect: null as DOMRect | null, sector: -1 };
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -38,6 +38,11 @@ export function Engine({ setup }: { setup?: () => void }) {
       navIntent.label = a.dataset.label || a.textContent?.trim() || '';
       navIntent.x = e.clientX || innerWidth / 2;
       navIntent.y = e.clientY || innerHeight / 2;
+      // The plot being opened: its image and where it sits, so the camera can zoom from it.
+      const pic = a.querySelector('img');
+      navIntent.img = pic?.currentSrc || pic?.src || a.dataset.preview || '';
+      navIntent.rect = (pic?.closest('[class$="__plot"]') || pic || a).getBoundingClientRect();
+      navIntent.sector = a.dataset.sectorIndex ? Number(a.dataset.sectorIndex) : -1;
       const href = url.pathname + url.search + url.hash;
       router.prefetch(href);
       await leave();

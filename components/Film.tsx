@@ -15,7 +15,7 @@ export function Film({ src, poster, label, length }: { src: string; poster: stri
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={poster} alt="" loading="lazy" decoding="async" />
             <button className="film__play" onClick={() => setOn(true)}>
-              <span><span aria-hidden="true">▶</span> Play {label}</span>
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>Play {label}</span>
             </button>
           </>
         )}

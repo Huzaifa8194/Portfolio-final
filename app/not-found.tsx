@@ -1,21 +1,22 @@
 import Link from 'next/link';
+import { Arrow } from '@/components/Arrow';
 
 export default function NotFound() {
   return (
-    <section className="void" data-uv-zone>
-      <div className="void__day">
-        <p className="mono red">No serial</p>
-        <h1 className="void__title display" data-split="chars" data-intro>Counterfeit</h1>
-        <p data-reveal="fade" data-intro data-delay="0.4">
-          Every real page on this site carries a serial number in its corner. This one has none, so it is not one of mine.
-        </p>
-        <Link href="/" className="btn flood" data-label="Index" data-reveal="fade" data-intro data-delay="0.5">
-          Back to the index <span className="arrow" aria-hidden="true">→</span>
-        </Link>
-        <div className="hero__home" data-torch-home aria-hidden="true" />
+    <section className="void wrap">
+      <div className="void__plot" aria-hidden="true">
+        <span className="void__lines" />
       </div>
-      <div className="uv" data-uv-layer aria-hidden="true">
-        <span className="uv__kufi glow">VOID</span>
+      <div className="void__copy">
+        <h1 className="void__title display" data-split="chars" data-intro>Unplotted</h1>
+        <p data-reveal="fade" data-intro data-delay="0.3">
+          This address is not on the plan. Every page here has a plot code in its corner; this one falls between the sectors.
+        </p>
+        <Link href="/" className="pill" data-label="Plan" data-reveal="fade" data-intro data-delay="0.4">
+          <span className="pill__fill" aria-hidden="true" />
+          <span className="pill__text">Back to the plan</span>
+          <Arrow />
+        </Link>
       </div>
     </section>
   );

@@ -1,26 +1,19 @@
 'use client';
-// The banknote frame: microprint border, four corners (name, nav, serial, UV light).
+// The plan sheet's frame: mark and name, nav, the current address, and a north arrow.
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Roll } from './Roll';
 
-type Serial = { no: string; label: string };
+type Place = { code: string; label: string };
 
-const MICRO = 'HUZAIFA IMRAN UI UX DESIGN FRONTEND ENGINEERING ISLAMABAD ';
-
-export function Frame({ serials, email }: { serials: Record<string, Serial>; email: string }) {
+export function Frame({ places, email }: { places: Record<string, Place>; email: string }) {
   const path = usePathname();
   const clean = path.replace(/\/$/, '') || '/';
-  const serial = serials[clean] || { no: 'No. 000000', label: 'Unissued' };
-  const [uv, setUv] = useState(false);
+  const place = places[clean] || { code: 'X', label: 'Unplotted land' };
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setUv(document.documentElement.dataset.light === 'uv');
-  }, []);
 
   useEffect(() => { setMenu(false); }, [path]);
 
@@ -41,31 +34,19 @@ export function Frame({ serials, email }: { serials: Record<string, Serial>; ema
     return () => { document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('menu-open'); };
   }, [menu]);
 
-  const toggle = () => {
-    const next = !uv;
-    setUv(next);
-    document.documentElement.dataset.light = next ? 'uv' : 'day';
-    try { localStorage.setItem('lights', next ? 'uv' : 'day'); } catch {}
-  };
-
   const nav = [
-    { href: '/#series', label: 'Work', current: false },
+    { href: '/#series', label: 'Work', current: clean.startsWith('/work') },
     { href: '/about', label: 'About', current: clean === '/about' },
   ];
 
   return (
     <>
-      <div className="micro" aria-hidden="true">
-        <span className="micro__t">{MICRO.repeat(12)}</span>
-        <span className="micro__b">{MICRO.repeat(12)}</span>
-        <span className="micro__l">{MICRO.repeat(6)}</span>
-        <span className="micro__r">{MICRO.repeat(6)}</span>
-      </div>
       <header className="frame">
-        <Link href="/" className="frame__tl mark" aria-label="Huzaifa Imran, home" data-label="Index">
-          <svg className="mark__seal" viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="18.5" />
-            <path d="M12 12v16M12 20h7M19 12v16M26 12v16" />
+        <Link href="/" className="frame__tl mark" aria-label="Huzaifa Imran, home" data-label="Plan">
+          <svg className="mark__glyph" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" />
+            <path d="M16 1.5v29M1.5 16h29" />
+            <rect className="mark__markaz" x="12.5" y="12.5" width="7" height="7" />
           </svg>
           <span className="mark__name"><Roll>Huzaifa Imran</Roll></span>
         </Link>
@@ -79,7 +60,7 @@ export function Frame({ serials, email }: { serials: Record<string, Serial>; ema
               </li>
             ))}
             <li>
-              <a href={`mailto:${email}`} className="nav__link"><Roll>Email</Roll></a>
+              <a href={`mailto:${email}`} className="nav__link nav__link--mail"><Roll>Email</Roll></a>
             </li>
           </ul>
           <button ref={menuBtn} className="menu-btn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
@@ -87,18 +68,20 @@ export function Frame({ serials, email }: { serials: Record<string, Serial>; ema
           </button>
         </nav>
       </header>
-      <div className="frame__bl serial" aria-label={`Serial ${serial.no}, ${serial.label}`}>
-        <span className="serial__no">{serial.no}</span>
-        <span className="serial__label">{serial.label}</span>
+      <p className="frame__bl place" aria-label={`You are at ${place.label}`}>
+        <b>{place.code}</b>
+        <span>{place.label}</span>
+      </p>
+      <div className="frame__br north" aria-hidden="true">
+        <svg viewBox="0 0 28 28" data-north>
+          <circle cx="14" cy="14" r="12.5" />
+          <path d="M14 4.5 18 18l-4-2.6L10 18Z" />
+        </svg>
+        <span>33.68° N<br />73.05° E</span>
       </div>
-      <button className="frame__br lights" aria-pressed={uv} onClick={toggle}>
-        <span className="lights__bulb" aria-hidden="true" />
-        <span className="lights__text">UV light</span>
-        <span className="lights__state" aria-hidden="true">{uv ? 'on' : 'off'}</span>
-      </button>
       <div id="menu" className="menu" ref={panel} hidden={!menu}>
         <ul>
-          <li><Link href="/" data-label="Index">Index</Link></li>
+          <li><Link href="/" data-label="Plan">Plan</Link></li>
           <li><Link href="/#series" data-label="Work">Work</Link></li>
           <li><Link href="/about" data-label="About">About</Link></li>
           <li><a href={`mailto:${email}`}>Email</a></li>

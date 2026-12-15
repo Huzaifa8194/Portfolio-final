@@ -1,154 +1,146 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { Seal } from '@/components/Seal';
-import { projects } from '@/data/site';
+import { Arrow } from '@/components/Arrow';
+import { Plan } from '@/components/Plan';
+import { archive, codeOf, projects, site } from '@/data/site';
 
-const NOTE = ['Series 2026', 'UI/UX designer and frontend engineer, working from Islamabad.'];
-const DENOM = 'case studies in two series';
-const LEDE = 'I make security software readable. Seven product sites for DigiInn360 this year, thirty client products before that.';
+// Labels the city stands up on its own landmarks while the camera holds on the map key.
+const KEY = [
+  { a: 'row-a', name: 'Row A', note: 'Security products, 2026' },
+  { a: 'row-b', name: 'Row B', note: 'Client sites, 2024/25' },
+  { a: 'blue-area', name: 'Blue Area', note: 'The one strip of towers' },
+  { a: 'margalla', name: 'Margalla Hills', note: 'The north edge' },
+  { a: 'belt', name: 'Green belt', note: 'An avenue between sectors' },
+  { a: 'markaz', name: 'Markaz', note: 'Shops around a market square' },
+  { a: 'centaurus', name: 'Centaurus', note: 'Three glass towers' },
+  { a: 'faisal', name: 'Faisal Mosque', note: 'Under the hills' },
+];
+
+// The plots the camera walks past at street level before it pulls out to the whole plan.
+const TOUR = ['digiinn360', 'aegis-shield', 'bestcarevents'];
 
 export default function Home() {
-  const seriesA = projects.filter((p) => p.series === 'A');
-  const seriesB = projects.filter((p) => p.series === 'B');
-
-  // The wall: every project's cover plus one plate, interleaved A/B, dealt into four columns.
-  const pass = (pick: (p: (typeof projects)[number]) => { src: string; alt: string }, tag: string) =>
-    seriesA.flatMap((a, i) => [a, seriesB[i]].filter(Boolean).map((p) => ({ p, img: pick(p), key: `${p.slug}-${tag}` })));
-  const tiles = [...pass((p) => p.cover, 'c'), ...pass((p) => p.gallery[1] ?? p.gallery[0], 'g')];
-  const cols: (typeof tiles)[] = [[], [], [], []];
-  tiles.forEach((t, i) => cols[i % 4].push(t));
-
+  const tour = TOUR.map((slug) => projects.findIndex((p) => p.slug === slug)).filter((i) => i >= 0);
   return (
-    <>
-      <section className="hero" data-uv-zone aria-labelledby="name">
-        <Seal className="hero__seal" seed={0.6} />
-        <div className="hero__day">
-          <div className="hero__top">
-            <p className="hero__note" data-reveal="fade" data-intro data-delay="0.5">
-              <span className="mono red">{NOTE[0]}</span>
-              {NOTE[1]}
-            </p>
-            <p className="hero__denom" data-reveal="fade" data-intro data-delay="0.6">
-              <b>14</b>
-              <span className="mono">{DENOM}</span>
-            </p>
-          </div>
+    <section className="survey" data-survey data-tour={JSON.stringify(tour)} aria-labelledby="name">
+      <div className="survey__stage">
+        <div className="survey__copy" data-survey-copy>
           <h1 id="name" className="hero__name display">
             <span data-split="chars" data-intro>Huzaifa</span>
-            <span className="l2" data-split="chars" data-intro data-delay="0.15">Imran</span>
+            <span className="l2" data-split="chars" data-intro data-delay="0.1">Imran</span>
           </h1>
-          <div className="hero__foot">
-            <p className="hero__lede" data-split="lines" data-intro data-delay="0.35">
-              {LEDE}
-            </p>
-            <p className="hero__hint" data-reveal="fade" data-intro data-delay="0.8">
-              <span className="only-hover">Your pointer is a UV torch. </span>
-              <span className="only-touch">Touch the page to steer the UV torch. </span>
-              Parts of this page are printed in ink that only shows under it.
-            </p>
-          </div>
-          <div className="hero__home" data-torch-home aria-hidden="true" />
-        </div>
-        <div className="uv" data-uv-layer aria-hidden="true">
-          <Seal className="uv__seal" seed={0.6} tone="uv" />
-          <span className="uv__kufi glow-2">حذيفة</span>
-          <span className="uv__sirr glow">صاحب السر</span>
-          <p className="uv__note" style={{ right: '6%', top: '64%' }}>
-            <span className="glow">Sahib al-sirr: the keeper of the secret.</span> Hudhayfah ibn al-Yaman was trusted with one. Huzaifa is his name in Urdu.
+          <p className="hero__word" data-reveal="fade" data-intro data-delay="0.45">
+            <span className="hero__ar" lang="ar">عمران</span>
+            <span>Imran, from <i>ʿumrān</i>: building, settling land, making a city.</span>
           </p>
-          <p className="uv__note" style={{ left: 'calc(var(--edge) + var(--gutter))', top: '22%' }}>
-            <span className="glow-3">Every screen on this site is a real capture.</span> Under the torch it shows in true color.
-          </p>
-          {/* Same skeleton as the day layer, so the outlined name sits exactly on the printed one. */}
-          <div className="hero__day hero__day--uv">
-            <div className="hero__top">
-              <p className="hero__note"><span className="mono">{NOTE[0]}</span>{NOTE[1]}</p>
-              <p className="hero__denom" style={{ visibility: 'hidden' }}><b>14</b><span className="mono">{DENOM}</span></p>
-            </div>
-            <div className="hero__name display uv__outline">
-              <span>Huzaifa</span>
-              <span className="l2">Imran</span>
-            </div>
-            <div className="hero__foot"><p className="hero__lede">{LEDE}</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="specimens wrap" id="specimens" data-uv-zone aria-labelledby="specimens-title">
-        <div className="specimens__head grid">
-          <h2 id="specimens-title" className="h2" data-split="lines">Specimen<br />prints</h2>
-          <p data-reveal="up">
-            Each screen is engraved the way a banknote prints a portrait: tone carried by line. Bring the torch over a print, or open it, to see the interface as it shipped.
+          <p className="hero__lede" data-split="lines" data-intro data-delay="0.3">
+            UI/UX designer and frontend engineer in Islamabad. I design products and build them, mostly for security and SaaS. This is the plan of what I have built so far.
           </p>
         </div>
-        <div className="wall">
-          {cols.map((col, ci) => (
-            <div className="wall__col" key={ci}>
-              {col.map(({ p, img, key }) => (
-                <Link key={key} href={`/work/${p.slug}`} className="tile" data-label={p.name}>
-                  <figure data-gl data-gl-curve="0.11">
-                    <Image src={img.src} alt={img.alt} width={1600} height={1000} sizes="(max-width: 767px) 48vw, 25vw" />
-                  </figure>
-                  <span className="tile__cap">
-                    <span className="tile__name">{p.name}</span>
-                    <span className="mono red">{p.serial}</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
+        <div className="survey__view" data-reveal="fade" data-intro data-delay="0.05">
+          <Plan />
+        </div>
+        <div className="survey__scrim" aria-hidden="true" />
+        <ul className="pins" aria-label="The fourteen plots on the city">
+          {projects.map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/work/${p.slug}`} className="pin is-off" data-sector-index={i} data-preview={p.cover.src} data-parts={p.chapters.map((c) => c.name).join('|')} data-label={`${codeOf(p)} ${p.name}`}>
+                <span className="pin__tag"><b>{codeOf(p)}</b><span className="pin__name">{p.name}</span></span>
+              </Link>
+            </li>
           ))}
+        </ul>
+        <div className="marks" aria-hidden="true">
+          {KEY.map((k) => (
+            <span key={k.a} className="mark mark--key is-off" data-anchor={k.a}>
+              <span className="mark__dot" />
+              <span className="mark__text"><b>{k.name}</b>{k.note}</span>
+            </span>
+          ))}
+          {archive.map((a, i) => (
+            <span key={a.name} className="mark mark--flag is-off" data-anchor={`out-${i}`} data-out={i}>
+              <span className="mark__text"><b>{String(i + 1).padStart(2, '0')}</b><span className="mark__name">{a.name}</span></span>
+            </span>
+          ))}
+          <span className="mark mark--open is-off" data-anchor="open">
+            <span className="mark__dot" />
+            <span className="mark__text"><b>Plot X-1</b>Staked out, empty</span>
+          </span>
         </div>
-      </section>
+        <div className="tip" data-tip aria-hidden="true"><b /><span className="tip__note" /><span className="tip__act" /></div>
+        <div className="survey__hint" aria-hidden="true">
+          <span className="survey__tick" />
+          <span>Scroll to lower the camera</span>
+          <span className="readout" data-readout />
+        </div>
+      </div>
 
-      <section className="statement wrap" aria-labelledby="statement-title">
-        <h2 id="statement-title" className="sr-only">What I do</h2>
-        <div className="grid">
-          <p className="statement__text" data-split="lines">
-            Security products keep their best work hidden: a threat hunt, a hardening journal, the rules of a scope. I design <em>the part that has to be read</em>, then build it, so a buyer understands it before the demo call.
+      {/* Chapters: in the city they surface one at a time over the map; without it they read as a page. */}
+      <div className="sheets">
+        {tour.map((i, k) => {
+          const p = projects[i];
+          return (
+            <article key={p.slug} className="chapter chapter--tour" data-chapter={`tour-${k}`} aria-labelledby={`ch-tour-${k}`}>
+              <p className="chapter__kicker"><b>{codeOf(p)}</b> {p.kind}, {p.year}</p>
+              <h2 id={`ch-tour-${k}`} className="chapter__title">{p.name}</h2>
+              <p>{p.lede}</p>
+              <p className="chapter__cta">
+                <Link href={`/work/${p.slug}`} className="pill" data-sector-index={i} data-preview={p.cover.src} data-label={`${codeOf(p)} ${p.name}`}>
+                  <span className="pill__fill" aria-hidden="true" />
+                  <span className="pill__text">Walk into {codeOf(p)}</span>
+                  <Arrow />
+                </Link>
+              </p>
+            </article>
+          );
+        })}
+        <article className="chapter chapter--plan" data-chapter="plan" aria-labelledby="ch-plan">
+          <h2 id="ch-plan" className="chapter__title">All fourteen plots</h2>
+          <p>
+            Each screen is a front page I designed and built. Row A: seven security products for DigiInn360, 2026. Row B: seven client sites from 2024 and 2025.
           </p>
-        </div>
-        <div className="facts grid">
-          <div className="fact" data-reveal="up"><b>7</b><span>Security product sites designed and built in 2026</span></div>
-          <div className="fact" data-reveal="up" data-delay="0.08"><b>30+</b><span>Products shipped for clients since 2024</span></div>
-          <div className="fact" data-reveal="up" data-delay="0.16"><b>6</b><span>Industries: security, SaaS, legal tech, e-commerce, AI and Web3</span></div>
-        </div>
-      </section>
+          <p className="chapter__aside">Every sector answers when you point at it. A plot opens its case study.</p>
+        </article>
 
-      <section className="series wrap" id="series" aria-labelledby="series-title">
-        <div className="series__head grid">
-          <h2 id="series-title" className="h2" data-split="lines">The series</h2>
-          <p data-reveal="fade">Every row opens a full case study, with the live site linked from it.</p>
-        </div>
-        {[
-          { title: 'Series A, 2026: security products for DigiInn360', list: seriesA },
-          { title: 'Series B, 2024/25: client work', list: seriesB },
-        ].map((g) => (
-          <div className="group" key={g.title}>
-            <div className="group__title">
-              <h3>{g.title}</h3>
-              <span className="mono muted">{g.list.length} notes</span>
-            </div>
-            <ul>
-              {g.list.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className="row flood" data-preview={p.cover.src} data-label={p.name}>
-                    <Image className="row__thumb" src={p.cover.src} alt="" width={160} height={100} sizes="72px" />
-                    <span className="row__serial">{p.serial}</span>
-                    <span className="row__name">{p.name}</span>
-                    <span className="row__kind">{p.kind}</span>
-                    <span className="row__year">{p.year}</span>
-                    <span className="row__arrow" aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div className="preview" data-preview-box aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" src={projects[0].cover.src} />
-        </div>
-      </section>
-    </>
+        <article className="chapter chapter--key" data-chapter="key" aria-labelledby="ch-key">
+          <h2 id="ch-key" className="chapter__title">Reading the plan</h2>
+          <p>
+            Security products keep their best work out of sight: a threat hunt, a hardening journal, the rules of a scope. I design the part that has to be read, then build it, so a buyer understands it before the demo call.
+          </p>
+          <p className="chapter__aside">The city is Islamabad as planned in 1960: square sectors, a green belt between each, a markaz at every centre and the hills to the north.</p>
+        </article>
+
+        <article className="chapter chapter--out" data-chapter="out" aria-labelledby="ch-out">
+          <h2 id="ch-out" className="chapter__title">Outlying plots</h2>
+          <p>
+            Twenty-eight more products stand across the city, each under a survey flag: Web3, legal education, logistics, e-commerce and the rest. Point at a flag to read its plot.
+          </p>
+          <ol className="gazetteer">
+            {archive.map((a, i) => (
+              <li key={a.name} data-out-item={i} data-img={a.img}>
+                <span className="gazetteer__n">{String(i + 1).padStart(2, '0')}</span>
+                {a.live
+                  ? <a href={a.live} target="_blank" rel="noopener noreferrer" className="gazetteer__name">{a.name}</a>
+                  : <span className="gazetteer__name">{a.name}</span>}
+                <span className="gazetteer__kind">{a.kind}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article className="chapter chapter--open" data-chapter="open" aria-labelledby="ch-open">
+          <h2 id="ch-open" className="chapter__title">Plot X-1 is open</h2>
+          <p>
+            One sector under the hills is staked out and still empty. If your product needs a front page that people can actually read, this is where it goes.
+          </p>
+          <p className="chapter__cta">
+            <a href={`mailto:${site.email}?subject=Plot%20X-1`} className="pill" data-magnetic="0.06">
+              <span className="pill__fill" aria-hidden="true" />
+              <span className="pill__text">Apply for the plot</span>
+              <Arrow dir="up-right" />
+            </a>
+          </p>
+        </article>
+      </div>
+    </section>
   );
 }

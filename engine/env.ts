@@ -2,8 +2,8 @@ export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: r
 export const isTouch = () => matchMedia('(hover: none), (pointer: coarse)').matches;
 export const isMobile = () => matchMedia('(max-width: 767px)').matches;
 
-// Shared easing vocabulary. "Engrave and fluoresce": lines arrive fast and settle long (expo),
-// light switches are hard (expo.inOut), small UI is soft.
+// Shared easing vocabulary. "Settle like a plan sheet, zoom like a survey camera": things arrive
+// fast and settle long (expo.out), the camera moves in and out (expo.inOut), small UI is soft.
 export const ease = {
   out: 'expo.out',
   inOut: 'expo.inOut',
