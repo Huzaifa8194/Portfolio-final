@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { Plan } from '@/components/Plan';
+import { Rail } from '@/components/Rail';
 import { archive, codeOf, projects, site } from '@/data/site';
 
 // Labels the city stands up on its own landmarks while the camera holds on the map key.
@@ -33,7 +34,7 @@ export default function Home() {
             <span>Imran, from <i>ʿumrān</i>: building, settling land, making a city.</span>
           </p>
           <p className="hero__lede" data-split="lines" data-intro data-delay="0.3">
-            UI/UX designer and frontend engineer in Islamabad. I design products and build them, mostly for security and SaaS. This is the plan of what I have built so far.
+            Product designer and frontend engineer in Islamabad. I design products and build them, mostly for security and SaaS. Every building on this map is one of them.
           </p>
         </div>
         <div className="survey__view" data-reveal="fade" data-intro data-delay="0.05">
@@ -69,7 +70,7 @@ export default function Home() {
         <div className="tip" data-tip aria-hidden="true"><b /><span className="tip__note" /><span className="tip__act" /></div>
         <div className="survey__hint" aria-hidden="true">
           <span className="survey__tick" />
-          <span>Scroll to lower the camera</span>
+          <span>Scroll to walk through the work</span>
           <span className="readout" data-readout />
         </div>
       </div>
@@ -79,40 +80,42 @@ export default function Home() {
         {tour.map((i, k) => {
           const p = projects[i];
           return (
-            <article key={p.slug} className="chapter chapter--tour" data-chapter={`tour-${k}`} aria-labelledby={`ch-tour-${k}`}>
-              <p className="chapter__kicker"><b>{codeOf(p)}</b> {p.kind}, {p.year}</p>
+            <article key={p.slug} id={k === 0 ? 's-tour' : undefined} className="chapter chapter--tour" data-chapter={`tour-${k}`} aria-labelledby={`ch-tour-${k}`}>
               <h2 id={`ch-tour-${k}`} className="chapter__title">{p.name}</h2>
+              <p className="chapter__meta"><b>{codeOf(p)}</b><span>{p.kind}</span><span>{p.year}</span></p>
               <p>{p.lede}</p>
               <p className="chapter__cta">
                 <Link href={`/work/${p.slug}`} className="pill" data-sector-index={i} data-preview={p.cover.src} data-label={`${codeOf(p)} ${p.name}`}>
                   <span className="pill__fill" aria-hidden="true" />
-                  <span className="pill__text">Walk into {codeOf(p)}</span>
+                  <span className="pill__text">Read the case study</span>
                   <Arrow />
                 </Link>
               </p>
             </article>
           );
         })}
-        <article className="chapter chapter--plan" data-chapter="plan" aria-labelledby="ch-plan">
-          <h2 id="ch-plan" className="chapter__title">All fourteen plots</h2>
-          <p>
-            Each screen is a front page I designed and built. Row A: seven security products for DigiInn360, 2026. Row B: seven client sites from 2024 and 2025.
-          </p>
-          <p className="chapter__aside">Every sector answers when you point at it. A plot opens its case study.</p>
+        <article id="s-plan" className="chapter chapter--plan" data-chapter="plan" aria-labelledby="ch-plan">
+          <h2 id="ch-plan" className="chapter__title">All fourteen projects</h2>
+          <p>Each roof shows the front page of a product I designed and built.</p>
+          <dl className="chapter__rows">
+            <div><dt>Row A</dt><dd>Seven security products for DigiInn360, 2026</dd></div>
+            <div><dt>Row B</dt><dd>Seven client sites, 2024 and 2025</dd></div>
+          </dl>
+          <p className="chapter__aside">Select a building to open its case study.</p>
         </article>
 
-        <article className="chapter chapter--key" data-chapter="key" aria-labelledby="ch-key">
-          <h2 id="ch-key" className="chapter__title">Reading the plan</h2>
+        <article id="s-key" className="chapter chapter--key" data-chapter="key" aria-labelledby="ch-key">
+          <h2 id="ch-key" className="chapter__title">What I work on</h2>
           <p>
             Security products keep their best work out of sight: a threat hunt, a hardening journal, the rules of a scope. I design the part that has to be read, then build it, so a buyer understands it before the demo call.
           </p>
-          <p className="chapter__aside">The city is Islamabad as planned in 1960: square sectors, a green belt between each, a markaz at every centre and the hills to the north.</p>
+          <p className="chapter__aside">About the map: it is Islamabad as planned in 1960, with square sectors, a green belt between each, a market square at every centre and the Margalla Hills to the north.</p>
         </article>
 
-        <article className="chapter chapter--out" data-chapter="out" aria-labelledby="ch-out">
-          <h2 id="ch-out" className="chapter__title">Outlying plots</h2>
+        <article id="s-out" className="chapter chapter--out" data-chapter="out" aria-labelledby="ch-out">
+          <h2 id="ch-out" className="chapter__title">Twenty-eight more</h2>
           <p>
-            Twenty-eight more products stand across the city, each under a survey flag: Web3, legal education, logistics, e-commerce and the rest. Point at a flag to read its plot.
+            Smaller products across Web3, legal education, logistics and e-commerce. Each has a numbered flag on the map; point at a name to find it.
           </p>
           <ol className="gazetteer">
             {archive.map((a, i) => (
@@ -127,20 +130,27 @@ export default function Home() {
           </ol>
         </article>
 
-        <article className="chapter chapter--open" data-chapter="open" aria-labelledby="ch-open">
+        <article id="s-open" className="chapter chapter--open" data-chapter="open" aria-labelledby="ch-open">
           <h2 id="ch-open" className="chapter__title">Plot X-1 is open</h2>
           <p>
-            One sector under the hills is staked out and still empty. If your product needs a front page that people can actually read, this is where it goes.
+            One plot under the hills is still empty. If your product needs a front page people can actually understand, it can go here.
           </p>
           <p className="chapter__cta">
             <a href={`mailto:${site.email}?subject=Plot%20X-1`} className="pill" data-magnetic="0.06">
               <span className="pill__fill" aria-hidden="true" />
-              <span className="pill__text">Apply for the plot</span>
+              <span className="pill__text">Start a project</span>
               <Arrow dir="up-right" />
             </a>
           </p>
         </article>
       </div>
+      <Rail items={[
+        { id: 's-tour', label: 'Tour' },
+        { id: 's-plan', label: 'All work' },
+        { id: 's-key', label: 'Focus' },
+        { id: 's-out', label: 'More work' },
+        { id: 's-open', label: 'Contact' },
+      ]} />
     </section>
   );
 }

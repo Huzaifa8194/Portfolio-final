@@ -22,8 +22,8 @@ const flags = `(function(){var d=document.documentElement;d.classList.add('js');
 
 // Every page has an address on the plan, shown bottom-left.
 const places: Record<string, { code: string; label: string }> = {
-  '/': { code: 'Plan', label: 'Islamabad, 14 plots' },
-  '/about': { code: 'About', label: 'The name and the record' },
+  '/': { code: 'Home', label: 'The map of fourteen projects' },
+  '/about': { code: 'About', label: 'Huzaifa Imran' },
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}`, { code: codeOf(p), label: p.name }])),
 };
 
@@ -70,7 +70,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="loader__count" data-loader-count>000</span>
           </div>
         </div>
-        <Frame places={places} email={site.email} />
+        <Frame
+          places={places}
+          email={site.email}
+          work={(['A', 'B'] as const).map((r) => ({
+            row: r === 'A' ? 'Row A' : 'Row B',
+            note: r === 'A' ? 'Security products for DigiInn360, 2026' : 'Client sites, 2024 and 2025',
+            items: projects.filter((p) => p.series === r).map((p) => ({ href: `/work/${p.slug}`, code: codeOf(p), name: p.name, kind: p.kind })),
+          }))}
+        />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />

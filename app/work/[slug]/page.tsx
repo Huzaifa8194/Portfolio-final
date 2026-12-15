@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Rail } from '@/components/Rail';
 import { notFound } from 'next/navigation';
 import { Arrow } from '@/components/Arrow';
 import { Film, HeroVideo } from '@/components/Film';
@@ -88,7 +89,7 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         <div className="case__top">
           <Link href="/" className="back" data-label="Plan">
             <Arrow dir="left" />
-            <span>All plots</span>
+            <span>All work</span>
           </Link>
           <p className="case__row" data-reveal="fade" data-intro>{rowName[p.series]}</p>
         </div>
@@ -105,12 +106,12 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
             <LocMap current={p} />
             <dl className="meta">
               <div><dt>Address</dt><dd>{code}</dd></div>
-              <div><dt>Kind</dt><dd>{p.kind}</dd></div>
+              <div><dt>Project</dt><dd>{p.kind}</dd></div>
               <div><dt>Year</dt><dd>{p.year}</dd></div>
               <div><dt>Role</dt><dd>{p.role}</dd></div>
               <div><dt>Built with</dt><dd>{p.stack}</dd></div>
               {p.live && <div><dt>Live</dt><dd><a href={p.live} target="_blank" rel="noopener noreferrer" className="link">Visit the site<span className="sr-only"> (opens in a new tab)</span></a></dd></div>}
-              {p.type && <div><dt>Type</dt><dd>{p.type}</dd></div>}
+              {p.type && <div><dt>Typefaces</dt><dd>{p.type}</dd></div>}
             </dl>
           </div>
         </div>
@@ -129,14 +130,12 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         <figcaption><b>{code}, markaz</b><span>{p.hero.alt}</span></figcaption>
       </figure>
 
-      <section className="sub wrap grid" aria-labelledby="s1" data-chapter="problem">
-        <p className="sub__code">{code}/1</p>
+      <section id="s-problem" className="sub wrap grid" aria-labelledby="s1" data-chapter="problem">
         <h2 id="s1" className="sub__title">The problem</h2>
         <p className="sub__lead" data-split="lines">{p.challenge}</p>
       </section>
 
-      <section className="sub wrap grid" aria-labelledby="s2" data-chapter="idea">
-        <p className="sub__code">{code}/2</p>
+      <section id="s-idea" className="sub wrap grid" aria-labelledby="s2" data-chapter="idea">
         <h2 id="s2" className="sub__title">The idea</h2>
         <div className="sub__body">
           {p.solution.map((s, i) => <p key={i} data-reveal="up" data-delay={String(i * 0.06)}>{s}</p>)}
@@ -151,8 +150,9 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
       </section>
 
       {p.chapters.length > 0 && (
-        <section className="chapters wrap grid" aria-labelledby="chapters-title" data-chapter="reads">
-          <h2 id="chapters-title" className="sub__title">How the page reads</h2>
+        <section id="s-reads" className="chapters wrap grid" aria-labelledby="chapters-title" data-chapter="reads">
+          <h2 id="chapters-title" className="sub__title">The page, part by part</h2>
+          <p className="chapters__intro">The front wall shows each part as you scroll.</p>
           <ol>
             {p.chapters.map((c) => (
               <li key={c.n + c.name}><span>{c.n}</span><b>{c.name}</b><span>{c.note}</span></li>
@@ -161,11 +161,10 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         </section>
       )}
 
-      <section className="plates wrap" aria-labelledby="s3" data-chapter="plates">
+      <section id="s-plates" className="plates wrap" aria-labelledby="s3" data-chapter="plates">
         <div className="plates__head grid">
-          <p className="sub__code">{code}/3</p>
-          <h2 id="s3" className="sub__title">Plates</h2>
-          <p>Captures of the shipped interface.</p>
+          <h2 id="s3" className="sub__title">Screens</h2>
+          <p>Captures of the shipped interface, shown large on the side wall.</p>
           <p className="plates__now" data-plate-now aria-live="polite" />
         </div>
         <div className="plates__grid">
@@ -178,8 +177,7 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         </div>
       </section>
 
-      <section className="sub wrap grid" aria-labelledby="s4" data-chapter="colours">
-        <p className="sub__code">{code}/4</p>
+      <section id="s-colours" className="sub wrap grid" aria-labelledby="s4" data-chapter="colours">
         <h2 id="s4" className="sub__title">{p.films.length ? 'Film and colours' : 'Colours'}</h2>
         {p.films.length > 0 && (
           <div className="films">
@@ -200,7 +198,7 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
         <div className="route__stage">
           <p className="route__readout" aria-hidden="true"><span data-readout /></p>
           <Link href={`/work/${next.slug}`} className="next wrap" data-label={`${codeOf(next)} ${next.name}`} data-sector-index={projects.indexOf(next)} data-preview={next.cover.src}>
-            <span className="next__label">Next plot, {codeOf(next)}</span>
+            <span className="next__label">Next project, {codeOf(next)}</span>
             <span className="next__name display">{next.name}<Arrow /></span>
             <span className="next__plot">
               <Image src={next.cover.src} alt="" width={1600} height={1000} sizes="(max-width: 767px) 100vw, 40vw" />
@@ -208,6 +206,13 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
           </Link>
         </div>
       </section>
+      <Rail items={[
+        { id: 's-problem', label: 'Problem' },
+        { id: 's-idea', label: 'Idea' },
+        ...(p.chapters.length ? [{ id: 's-reads', label: 'Walkthrough' }] : []),
+        { id: 's-plates', label: 'Screens' },
+        { id: 's-colours', label: p.films.length ? 'Film and colours' : 'Colours' },
+      ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </article>
   );

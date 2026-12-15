@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Rail } from '@/components/Rail';
 import { me, projects, codeOf, site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -41,21 +42,21 @@ export default function About() {
         <div className="tip" data-tip aria-hidden="true"><b /><span className="tip__note" /><span className="tip__act" /></div>
         <div className="survey__hint" aria-hidden="true">
           <span className="survey__tick" />
-          <span>Scroll to walk the city</span>
+          <span>Scroll to read on</span>
           <span className="readout" data-readout />
         </div>
       </div>
 
       <div className="sheets">
-        <article className="chapter chapter--bio" data-chapter="bio" aria-labelledby="ch-bio">
+        <article id="s-bio" className="chapter chapter--bio" data-chapter="bio" aria-labelledby="ch-bio">
           <h2 id="ch-bio" className="chapter__title">In short</h2>
           <p>{me.intro}</p>
           <p className="chapter__aside">{me.about}</p>
         </article>
 
-        <article className="chapter chapter--zones" data-chapter="zones" aria-labelledby="ch-zones">
-          <h2 id="ch-zones" className="chapter__title">Zoning: what I do</h2>
-          <p className="chapter__aside">Four districts of the plan, one per discipline. Point at one to read it.</p>
+        <article id="s-zones" className="chapter chapter--zones" data-chapter="zones" aria-labelledby="ch-zones">
+          <h2 id="ch-zones" className="chapter__title">What I do</h2>
+          <p className="chapter__aside">Each discipline is a district on the map. Point at one to find it.</p>
           <ul className="zones">
             {me.skills.map((s, i) => (
               <li key={s.name} className={`zones__item zones__item--z${i}`} data-zone-item={i} tabIndex={0}>
@@ -66,8 +67,8 @@ export default function About() {
           </ul>
         </article>
 
-        <article className="chapter chapter--route" data-chapter="route" aria-labelledby="ch-route">
-          <h2 id="ch-route" className="chapter__title">The route so far</h2>
+        <article id="s-route" className="chapter chapter--route" data-chapter="route" aria-labelledby="ch-route">
+          <h2 id="ch-route" className="chapter__title">Experience</h2>
           <ol className="stations">
             {stations.map((e, i) => (
               <li key={e.who + e.when} data-station={i}>
@@ -79,6 +80,7 @@ export default function About() {
           </ol>
         </article>
       </div>
+      <Rail items={[{ id: 's-bio', label: 'In short' }, { id: 's-zones', label: 'What I do' }, { id: 's-route', label: 'Experience' }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'AboutPage', url: `${site.url}/about`, name: `About ${site.name}` }).replace(/</g, '\\u003c') }} />
     </section>
   );

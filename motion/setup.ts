@@ -2,7 +2,7 @@
 // Motion verb: settle like a plan sheet, zoom like a survey camera.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ease, isMobile, isTouch, onPage, onScroll, prefersReducedMotion, setLoaderExit, setLoaderFormat, setLoaderProgress, setTransition } from '@/engine';
+import { ease, isMobile, isTouch, onPage, onScroll, prefersReducedMotion, scrollToTarget, setLoaderExit, setLoaderFormat, setLoaderProgress, setTransition } from '@/engine';
 import { navIntent } from '@/engine/next';
 import type { City, CityOptions, SectorInfo } from '@/city';
 import { cityRef, webglOK } from './cityRef';
@@ -72,6 +72,39 @@ function follow(host: HTMLElement, href: string, label: string, img: string, sec
 }
 
 type Intro = gsap.core.Timeline;
+
+/**
+ * The page rail: each stop jumps to where its chapter is fully in view on the camera's track,
+ * and the stop whose chapter is on screen is marked current.
+ */
+function rail(tl: gsap.core.Timeline, stops: Record<string, [number, number]>) {
+  const nav = document.querySelector<HTMLElement>('[data-rail]');
+  if (!nav) return () => {};
+  nav.classList.add('is-live');
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-go]')];
+  const offs: (() => void)[] = [];
+  // Captured on the rail, before Lenis's own anchor handling sends the page to the sticky sheet.
+  const go = (e: Event) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-go]');
+    const at = a && stops[a.dataset.go!], st = tl.scrollTrigger;
+    if (!a || !at || !st) return;
+    e.preventDefault(); e.stopPropagation();
+    scrollToTarget(st.start + (at[0] + Math.min(0.05, (at[1] - at[0]) * 0.35)) * (st.end - st.start));
+  };
+  nav.addEventListener('click', go, true);
+  offs.push(() => nav.removeEventListener('click', go, true));
+  let cur = '';
+  const mark = () => {
+    const t = tl.scrollTrigger ? tl.scrollTrigger.progress : tl.progress();
+    const hit = Object.entries(stops).find(([, [a, b]]) => t >= a && t < b)?.[0] ?? '';
+    if (hit === cur) return;
+    cur = hit;
+    links.forEach((l) => (l.dataset.go === hit ? l.setAttribute('aria-current', 'step') : l.removeAttribute('aria-current')));
+  };
+  tl.eventCallback('onUpdate', mark);
+  mark();
+  return () => { offs.forEach((f) => f()); tl.eventCallback('onUpdate', null); nav.classList.remove('is-live'); };
+}
 
 /** A chapter surfaces over the map between `a` and `b` of the scene's progress. */
 function chapter(tl: gsap.core.Timeline, el: Element | null, a: number, b: number) {
@@ -266,6 +299,7 @@ export function setupMotion() {
       chapter(tl, ch('key'), 0.54, 0.67);
       chapter(tl, ch('out'), 0.69, 0.81);
       chapter(tl, ch('open'), 0.87, 1.01);
+      offs.push(rail(tl, { 's-tour': [0.06, 0.37], 's-plan': [0.39, 0.53], 's-key': [0.54, 0.68], 's-out': [0.69, 0.83], 's-open': [0.87, 1.01] }));
 
       return () => {
         offs.forEach((f) => f());
@@ -362,7 +396,9 @@ export function setupMotion() {
     chapter(tl, ch('bio'), 0.08, 0.17);
     chapter(tl, ch('zones'), 0.19, 0.45);
     chapter(tl, ch('route'), 0.5, 1.01);
+    const unrail = rail(tl, { 's-bio': [0.08, 0.18], 's-zones': [0.19, 0.46], 's-route': [0.5, 1.01] });
     return () => {
+      unrail();
       m.destroy();
       html.classList.remove('city', 'city--about');
     };
@@ -417,12 +453,14 @@ export function setupMotion() {
     chapter(walk, ch('reads'), 0.44, 0.59);
     chapter(walk, ch('plates'), 0.6, 0.79);
     chapter(walk, ch('colours'), 0.8, 1.01);
+    const unrail = rail(walk, { 's-problem': [0.13, 0.28], 's-idea': [0.28, 0.44], 's-reads': [0.44, 0.6], 's-plates': [0.6, 0.8], 's-colours': [0.8, 1.01] });
     // The flight: from leaving the page body to arriving above the next plot.
     const q = { q: 0 };
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: route, start: 'top bottom', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true } })
       .to(q, { q: 1, duration: 1, onUpdate: () => m.setNext(q.q) })
       .fromTo(nextLink, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.86);
     return () => {
+      unrail();
       m.destroy();
       html.classList.remove('city', 'city--case');
     };
