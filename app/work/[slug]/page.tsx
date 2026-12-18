@@ -164,12 +164,12 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
       <section id="s-plates" className="plates wrap" aria-labelledby="s3" data-chapter="plates">
         <div className="plates__head grid">
           <h2 id="s3" className="sub__title">Screens</h2>
-          <p>Captures of the shipped interface, shown large on the side wall.</p>
+          <p>Captures of the shipped interface. Swipe sideways on a phone.</p>
           <p className="plates__now" data-plate-now aria-live="polite" />
         </div>
         <div className="plates__grid">
           {p.gallery.map((g) => (
-            <figure className="plate" key={g.src} data-reveal="clip">
+            <figure className="plate" key={g.src}>
               <Image src={g.src} alt={g.alt} width={1600} height={1000} sizes="(max-width: 767px) 100vw, 60vw" />
               <figcaption>{g.alt}</figcaption>
             </figure>

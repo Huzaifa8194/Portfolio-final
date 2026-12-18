@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${site.name}, ${site.role}`, description: site.description, images: ['/og.png'] },
 };
 
-export const viewport: Viewport = { themeColor: '#eef0ec', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f1ece1', width: 'device-width', initialScale: 1 };
 
 // Before first paint: hidden-until-revealed styles only apply when JS and motion are on.
 const flags = `(function(){var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})()`;

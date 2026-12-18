@@ -411,7 +411,7 @@ export function setupMotion() {
     const head = art?.querySelector<HTMLElement>('.case__head');
     const body = art?.querySelector<HTMLElement>('.case__body');
     const route = art?.querySelector<HTMLElement>('[data-route]');
-    if (!site || !art || !head || !body || !route || prefersReducedMotion() || !webglOK()) return;
+    if (!site || !art || !head || !body || !route || prefersReducedMotion() || !webglOK() || isMobile()) return;
     const html = document.documentElement;
     const nextLink = route.querySelector<HTMLAnchorElement>('.next');
     gsap.set([head, nextLink], { clearProps: 'opacity,visibility,transform' });

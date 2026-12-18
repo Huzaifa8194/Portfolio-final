@@ -66,27 +66,27 @@ export type City = {
 };
 
 const C = {
-  sheet: new THREE.Color('#eef0ec'),
-  pad: new THREE.Color('#f6f7f4'),
-  road: new THREE.Color('#d8ddd7'),
-  belt: new THREE.Color('#c3d1c1'),
-  tree: new THREE.Color('#7f9b86'),
-  tree2: new THREE.Color('#6a8a73'),
-  building: new THREE.Color('#fbfbf9'),
-  hill: new THREE.Color('#b9cbb8'),
-  graphite: new THREE.Color('#1f2523'),
-  margalla: new THREE.Color('#3e6b52'),
-  outPad: new THREE.Color('#dce6d8'),
+  sheet: new THREE.Color('#f1ece1'),
+  pad: new THREE.Color('#f8f4ea'),
+  road: new THREE.Color('#d9d3c4'),
+  belt: new THREE.Color('#b9ccaa'),
+  tree: new THREE.Color('#6f9a6c'),
+  tree2: new THREE.Color('#5a8760'),
+  building: new THREE.Color('#faf6ec'),
+  hill: new THREE.Color('#a9c096'),
+  graphite: new THREE.Color('#211f1b'),
+  margalla: new THREE.Color('#2f6b4f'),
+  outPad: new THREE.Color('#d9e3c9'),
   rickshaw: new THREE.Color('#4f8a63'),
   taxi: new THREE.Color('#d9b648'),
   bus: new THREE.Color('#b8443a'),
-  glass: new THREE.Color('#a9bcc4'),
+  glass: new THREE.Color('#9db8c4'),
   lamp: new THREE.Color('#fff1c9'),
-  water: new THREE.Color('#a7c4c2'),
-  park: new THREE.Color('#b3c9ad'),
-  oval: new THREE.Color('#d6dfc9'),
+  water: new THREE.Color('#8fbdc2'),
+  park: new THREE.Color('#a9c79b'),
+  oval: new THREE.Color('#d3dbb8'),
   kite: new THREE.Color('#3a3430'),
-  earth: new THREE.Color('#e6e1d4'),
+  earth: new THREE.Color('#e3d9c2'),
 };
 // Zoning colours (about): muted, one per discipline.
 const ZONE_COLORS = ['#6f9a80', '#b39a68', '#7891a6', '#a8857f'].map((c) => new THREE.Color(c));
@@ -590,7 +590,7 @@ export function createCity(opts: CityOptions): City {
   moveCars(0);
 
   const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-  const blankTex = new THREE.DataTexture(new Uint8Array([238, 240, 236, 255]), 1, 1);
+  const blankTex = new THREE.DataTexture(new Uint8Array([241, 236, 225, 255]), 1, 1);
   blankTex.needsUpdate = true;
   // ---------- outlying plots: a survey flag in each markaz ----------
   const flagN = outSectors.length;
@@ -669,11 +669,11 @@ export function createCity(opts: CityOptions): City {
     const g = cv.getContext('2d')!;
     const disp = getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim() || 'sans-serif';
     g.fillStyle = '#f6f7f4'; g.fillRect(0, 0, 1024, 600);
-    g.fillStyle = '#3e6b52'; g.fillRect(0, 0, 1024, 92);
+    g.fillStyle = '#2f6b4f'; g.fillRect(0, 0, 1024, 92);
     g.fillStyle = '#f6f7f4'; g.font = `600 44px ${disp}`; g.fillText('PLOT X-1, OPEN FOR ALLOTMENT', 48, 62);
-    g.fillStyle = '#1f2523'; g.font = `600 112px ${disp}`; g.fillText('Your product', 48, 250);
+    g.fillStyle = '#211f1b'; g.font = `600 112px ${disp}`; g.fillText('Your product', 48, 250);
     g.fillText('goes here.', 48, 370);
-    g.font = `400 40px ${disp}`; g.fillStyle = '#5a635e'; g.fillText('Islamabad, sector plan 2026. Apply by email.', 48, 520);
+    g.font = `400 40px ${disp}`; g.fillStyle = '#655f55'; g.fillText('Islamabad, sector plan 2026. Apply by email.', 48, 520);
     const signTex = new THREE.CanvasTexture(cv);
     signTex.colorSpace = THREE.SRGBColorSpace;
     signTex.anisotropy = 4;
@@ -752,7 +752,7 @@ export function createCity(opts: CityOptions): City {
   const slabGeo = new THREE.BoxGeometry(PLOT_W + 0.3, 0.3, PLOT_D + 0.3);
   slabGeo.translate(0, 0.15, 0);
   const slabMat = cityMaterial(C.graphite);
-  const blank = new THREE.DataTexture(new Uint8Array([238, 240, 236, 255]), 1, 1);
+  const blank = new THREE.DataTexture(new Uint8Array([241, 236, 225, 255]), 1, 1);
   blank.needsUpdate = true;
   const plotPos = (i: number) => new THREE.Vector3(colOf(i) * PITCH, 0, Math.floor(i / 7) * PITCH);
   // Each project is a building on its plot. From above, its roof is the front page (the plan still reads);
@@ -825,10 +825,10 @@ export function createCity(opts: CityOptions): City {
     const nameC = document.createElement('canvas'); nameC.width = 1024; nameC.height = 64;
     {
       const x = nameC.getContext('2d')!;
-      x.fillStyle = '#1f2523'; x.fillRect(0, 0, 1024, 64);
+      x.fillStyle = '#211f1b'; x.fillRect(0, 0, 1024, 64);
       x.font = `600 38px ${fontD()}`; x.fillStyle = '#9fc2ac'; x.fillText(p.code, 22, 45);
       const nm = p.name.startsWith(p.code) ? p.name.slice(p.code.length).trim() : p.name;
-      x.fillStyle = '#eef0ec'; x.fillText(nm.toUpperCase(), 22 + x.measureText(p.code + '  ').width, 45);
+      x.fillStyle = '#f1ece1'; x.fillText(nm.toUpperCase(), 22 + x.measureText(p.code + '  ').width, 45);
     }
     const nameT = new THREE.CanvasTexture(nameC); nameT.colorSpace = THREE.SRGBColorSpace; nameT.anisotropy = maxAniso;
     const name = flat(heroW, heroW / 16, new THREE.MeshBasicMaterial({ map: F.tex ? nameT : null, color: F.tex ? 0xffffff : CLAY }), 2);
@@ -853,10 +853,10 @@ export function createCity(opts: CityOptions): City {
       for (let f = 0; f < floors; f++) {
         const y = f * row;
         const label = parts[floors - 1 - f];
-        x.strokeStyle = 'rgba(238,240,236,0.18)'; x.beginPath(); x.moveTo(0, y); x.lineTo(c.width, y); x.stroke();
+        x.strokeStyle = 'rgba(241,236,225,0.18)'; x.beginPath(); x.moveTo(0, y); x.lineTo(c.width, y); x.stroke();
         x.fillStyle = '#9fc2ac'; x.font = `600 ${Math.round(row * 0.4)}px ${fontD()}`;
         x.fillText(String(floors - f).padStart(2, '0'), 18, y + row * 0.64);
-        if (label) { x.fillStyle = '#eef0ec'; x.fillText(label.length > 22 ? label.slice(0, 21) + '.' : label, 18 + row * 1.1, y + row * 0.64); }
+        if (label) { x.fillStyle = '#f1ece1'; x.fillText(label.length > 22 ? label.slice(0, 21) + '.' : label, 18 + row * 1.1, y + row * 0.64); }
       }
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
       const dir = flat(dw, dh, new THREE.MeshBasicMaterial({ map: t }));
@@ -1230,12 +1230,12 @@ export function createCity(opts: CityOptions): City {
       const disp = getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim() || 'sans-serif';
       const body = getComputedStyle(document.documentElement).getPropertyValue('--font-text').trim() || 'sans-serif';
       g.fillStyle = '#f6f7f4'; g.fillRect(0, 0, 1024, 640);
-      g.fillStyle = '#1f2523'; g.fillRect(0, 0, 1024, 96);
+      g.fillStyle = '#211f1b'; g.fillRect(0, 0, 1024, 96);
       g.fillStyle = '#f6f7f4'; g.font = `600 46px ${disp}`; g.fillText(`${cd.code}  The problem`, 44, 64);
       // The project's own colours as a strip along the foot of the notice.
       const sw = cd.palette.length ? 1024 / cd.palette.length : 1024;
       cd.palette.forEach((hex, k) => { g.fillStyle = hex; g.fillRect(k * sw, 612, sw + 1, 28); });
-      g.fillStyle = '#1f2523'; g.font = `400 38px ${body}`;
+      g.fillStyle = '#211f1b'; g.font = `400 38px ${body}`;
       const words = cd.problem.split(' ');
       let line = '', y = 170;
       for (const w0 of words) {
@@ -1269,11 +1269,11 @@ export function createCity(opts: CityOptions): City {
       pier.scale.set(0.07, GF - 0.08, 0.07); pier.position.set(lx - uw / 2, 0, fz * (FDh + 0.03));
       const c = document.createElement('canvas'); c.width = 256; c.height = 72;
       const x = c.getContext('2d')!;
-      x.fillStyle = '#1f2523'; x.fillRect(0, 0, 256, 72);
-      x.fillStyle = cd.palette[k % Math.max(1, cd.palette.length)] ?? '#3e6b52'; x.fillRect(0, 64, 256, 8);
+      x.fillStyle = '#211f1b'; x.fillRect(0, 0, 256, 72);
+      x.fillStyle = cd.palette[k % Math.max(1, cd.palette.length)] ?? '#2f6b4f'; x.fillRect(0, 64, 256, 8);
       x.fillStyle = '#9fc2ac'; x.font = `600 26px ${disp2}`; x.fillText(cd.nums?.[k] ?? String(k + 1).padStart(2, '0'), 12, 42);
       const nm = cd.chapters[k] ?? '';
-      x.fillStyle = '#eef0ec'; x.font = `500 22px ${disp2}`; x.fillText(nm.length > 15 ? nm.slice(0, 14) + '.' : nm, 56, 42);
+      x.fillStyle = '#f1ece1'; x.font = `500 22px ${disp2}`; x.fillText(nm.length > 15 ? nm.slice(0, 14) + '.' : nm, 56, 42);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
       const sign = flat(uw * 0.86, uw * 0.86 * 72 / 256, new THREE.MeshBasicMaterial({ map: F.tex ? t : null, color: F.tex ? 0xffffff : CLAY }));
       sign.position.set(lx, GF - 0.04, fz * (FDh + 0.06)); sign.rotation.y = ryF;
