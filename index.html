@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Huzaifa Imran in Gutter Run: a portfolio you read from the inside</title>
+<meta name="description" content="The portfolio of Huzaifa Imran, UI/UX designer and frontend engineer in Islamabad, told as a first person comic you scroll through.">
+<link rel="canonical" href="https://huzaifaimran.vercel.app/">
+<meta name="theme-color" content="#ffcf0a">
+<meta property="og:type" content="website"><meta property="og:url" content="https://huzaifaimran.vercel.app/"><meta property="og:title" content="Huzaifa Imran, UI/UX designer and frontend engineer"><meta property="og:description" content="The portfolio of Huzaifa Imran, UI/UX designer and frontend engineer in Islamabad, told as a first person comic you scroll through."><meta property="og:image" content="https://huzaifaimran.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Huzaifa Imran", "jobTitle": "UI/UX designer and frontend engineer", "url": "https://huzaifaimran.vercel.app", "email": "mailto:huzaifa8195@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK"}, "sameAs": ["https://www.linkedin.com/in/muhammad-huzaifa-imran-340991293/", "https://github.com/Huzaifa8194"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23110b1f'/%3E%3Cpath d='M3 3h15l-5 26H3z' fill='%23ffcf0a'/%3E%3Cpath d='M21 3h8v26H16z' fill='%23ff2f7e'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Dela+Gothic+One&family=Reggae+One&display=swap">
+<style>
+:root{--ink:#110b1f;--paper:#fdf8ea;--yel:#ffcf0a;--pink:#ff2f7e;--cy:#27e0ea}
+*{box-sizing:border-box;margin:0}
+html{background:var(--yel)}
+body{font:700 18px/1.3 "Comic Neue","Comic Sans MS",cursive;color:var(--ink);overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;opacity:0}
+.ready #c{opacity:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--yel);font:400 clamp(28px,5vw,56px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.ready #load{visibility:hidden}
+.failed #load::after{content:"This comic needs WebGL 2. Try a current version of Chrome, Edge, Safari or Firefox.";font:700 18px/1.4 "Comic Neue",sans-serif;max-width:30ch;margin:16px auto 0}
+/* caption boxes: they snap in like a stamp, on twos */
+.cap,#intro{position:fixed;z-index:3;visibility:hidden;pointer-events:none}
+.cap{max-width:min(21em,calc(100vw - 72px));padding:.62em .95em .7em;background:var(--cap-bg,var(--yel));color:var(--cap-fg,var(--ink));border:3px solid var(--cap-line,var(--ink));box-shadow:6px 6px 0 var(--cap-drop,var(--ink));font-size:clamp(17px,1.55vw,23px);font-style:italic;scale:.2;rotate:-9deg;transition:scale .26s steps(3),rotate .26s steps(3),visibility 0s .26s}
+.cap.on{visibility:visible;scale:1;rotate:-1.6deg;transition:scale .26s steps(3),rotate .26s steps(3)}
+.cap.br.on,.cap.tr.on{rotate:1.3deg}
+.tl{left:calc(var(--m) + 26px);top:calc(var(--m) + 30px);transform-origin:0 0}.tr{right:calc(var(--m) + 30px);top:calc(var(--m) + 30px)}
+.bl{left:calc(var(--m) + 26px);bottom:calc(var(--m) + 92px)}.br{right:calc(var(--m) + 30px);bottom:calc(var(--m) + 92px)}
+#intro{left:clamp(22px,4.2vw,72px);bottom:clamp(104px,14vh,150px);max-width:min(15.5em,26vw);font-size:clamp(17px,1.45vw,22px)}
+#intro.on{visibility:visible}
+#intro p{background:var(--paper);border:3px solid var(--ink);border-radius:26px 30px 24px 32px;padding:.9em 1.15em 1em;position:relative}
+#intro p::after{content:"";position:absolute;right:26px;bottom:-25px;width:30px;height:26px;background:var(--ink);clip-path:polygon(0 0,80% 0,100% 100%)}
+#intro p::before{content:"";position:absolute;right:31px;bottom:-16px;width:22px;height:20px;background:var(--paper);clip-path:polygon(0 0,80% 0,96% 100%);z-index:1}
+/* chapter strip: numbers, with the current one spelled out */
+#strip{position:fixed;z-index:4;left:50%;translate:-50% 0;bottom:calc(var(--m,14px) + 14px);display:flex;gap:4px;padding:5px;background:var(--paper);border:3px solid var(--ink)}
+#strip button,#snd,#menu,#tools button,#tools a,#toc button{ white-space: nowrap;font:400 17px/1 Bangers,Impact,sans-serif;letter-spacing:.035em;color:var(--ink);cursor:pointer;border:2.5px solid var(--ink);background:#fff;text-decoration:none}
+#strip button{height:34px;min-width:32px;padding:0 9px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);border:0;background:#e9dfc6;transition:translate .16s steps(2),background .16s steps(2)}
+#strip i{font-style:normal}#strip span{display:none}#strip [aria-current] span{display:inline;margin-left:7px}
+#strip button:hover{translate:0 -4px;background:var(--cy)}#strip button:active{translate:0 1px}
+#strip [aria-current],#strip [aria-current]:hover{background:var(--ink);color:var(--yel);padding:0 14px}
+#menu{display:none;position:fixed;z-index:4;left:calc(var(--m) + 10px);bottom:calc(var(--m) + 14px);height:44px;padding:0 14px;background:var(--paper)}
+#plate{position:fixed;z-index:4;left:calc(var(--m,14px) + 14px);bottom:calc(var(--m,14px) + 14px);visibility:hidden;translate:-120% 0;transition:translate .25s steps(3),visibility 0s .25s,background .16s steps(2);background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);text-decoration:none;padding:7px 14px 8px;max-width:19em;line-height:1.15}
+#plate.on{visibility:visible;translate:0 0;transition:translate .25s steps(3),background .16s steps(2)}#plate b{display:block;font:400 19px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em}#plate span{font-size:14px;text-decoration:underline}#plate:hover{background:var(--cy)}
+#toc{margin:auto;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:22px 24px 26px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--pink)}#toc::backdrop{background:rgb(17 11 31/.72)}
+#toc h2{font:400 34px/1 Bangers,Impact,sans-serif;margin-bottom:12px}#toc ol{padding:0;list-style:none;display:grid;gap:7px}#toc button{width:100%;text-align:left;padding:10px 13px;border:0;background:#e9dfc6}#toc button:hover{background:var(--cy)}#toc b{font-weight:400;font-size:21px}#toc span{display:block;font:700 15px/1.3 "Comic Neue",sans-serif;letter-spacing:0;margin-top:2px}
+#wait{position:fixed;z-index:5;left:50%;top:50%;translate:-50% -50%;visibility:hidden;background:var(--ink);color:var(--yel);font:400 26px/1 Bangers,Impact,sans-serif;padding:14px 20px}.wait #wait{visibility:visible;transition:visibility 0s .5s}
+#snd{position:fixed;z-index:4;right:calc(var(--m,14px) + 14px);bottom:calc(var(--m,14px) + 14px);height:44px;padding:0 14px;background:var(--paper);transition:rotate .16s steps(2),background .16s steps(2)}
+#snd:hover,#menu:hover,#tools button:hover,#tools a:hover{rotate:-3deg;background:var(--cy)}#snd b{font-weight:400;color:#c4004f}
+button:focus-visible,a:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+#fin{position:fixed;z-index:3;inset:0;pointer-events:none;visibility:hidden}.end #fin{visibility:visible}
+#fin h2{position:absolute;left:0;right:0;top:clamp(10px,1.8vh,20px);text-align:center;font:400 clamp(24px,3.1vw,44px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+#fin h2 span{background:var(--ink);color:var(--yel);padding:.12em .5em .16em;display:inline-block;rotate:-1.2deg}
+#draw{position:absolute;pointer-events:auto;touch-action:none;cursor:crosshair;display:grid;place-items:center;text-align:center;color:#6c86b8;font-size:clamp(14px,1.5vw,22px);font-style:italic;user-select:none}
+#draw.inked span{visibility:hidden}
+#tools{position:absolute;right:calc(var(--m,14px) + 14px);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:9px;pointer-events:auto}
+#tools a{display:grid;place-items:center;background:var(--ink)!important;color:var(--yel)!important}#tools button,#tools a{min-height:42px;padding:0 13px;transition:rotate .16s steps(2),background .16s steps(2)}
+#inks{display:grid;grid-template-columns:1fr 1fr;gap:7px}#inks button{min-height:0;height:38px;padding:0;background:var(--k)!important}#inks [aria-pressed=true]{outline:4px solid #fff;outline-offset:-7px}
+@media(max-width:820px){
+ #strip{display:none}#menu{display:block}#snd{right:calc(var(--m) + 10px);height:44px}#plate{bottom:calc(var(--m) + 68px);left:calc(var(--m) + 10px)}.bl,.br{bottom:calc(var(--m) + 140px)}
+ #intro{left:20px;right:20px;top:18px;bottom:auto;max-width:none;font-size:17px}#intro p{padding:.7em 1em .8em}#intro p::before,#intro p::after{display:none}
+ .cap{font-size:18px}
+ #tools{top:auto;bottom:86px;left:20px;right:20px;translate:0 0;flex-flow:row wrap;justify-content:center}#inks{grid-template-columns:repeat(4,42px)}
+ #fin h2{top:20px;font-size:30px;line-height:1.25}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+</style>
+</head>
+<body data-w="cover">
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="load"><p>Inking the pages</p></div>
+<main>
+<h1 class="vh">Huzaifa Imran, UI/UX designer and frontend engineer. Gutter Run, number 1: a comic you read from the inside.</h1>
+<section class="vh"><h2>The story in plain text</h2>
+<p>Huzaifa Imran designs and builds interfaces in Islamabad, Pakistan.</p>
+<p>Studied software engineering at FAST NUCES, 2022 to 2026. Freelanced on Fiverr and Upwork. Interned at SEAL Lab in 2024 and shipped more than fifteen features. Frontend engineer at RubrixCode since 2024, on more than twenty client products.</p>
+<p>In 2026, designed and built seven security sites: DigiInn360, ShadowAD, SysBastion, Aegis Shield, AeroNexus, DarkIntel360 and AppSiege.</p>
+<p>Email: huzaifa8195@gmail.com</p></section>
+<div id="intro"><p>You are about to read this through my eyes. Scroll, and it lets you in.</p></div>
+<div id="caps"></div>
+<section id="fin"><h2><span>The last panel is yours</span></h2>
+<div id="draw"><span>Draw what we build next</span></div>
+<div id="tools"><div id="inks" role="group" aria-label="Ink colour"><button style="--k:#110b1f" data-c="#110b1f" aria-label="Black" aria-pressed="true"></button><button style="--k:#ff2f7e" data-c="#ff2f7e" aria-label="Pink" aria-pressed="false"></button><button style="--k:#ffcf0a" data-c="#ffcf0a" aria-label="Yellow" aria-pressed="false"></button><button style="--k:#19b8c9" data-c="#19b8c9" aria-label="Blue" aria-pressed="false"></button></div><a id="mail" href="mailto:huzaifa8195@gmail.com?subject=The%20last%20panel">Email Huzaifa</a><button id="clear">Clear</button><button id="save">Save my page</button><button id="again">Read it again</button></div></section>
+</main>
+<nav id="strip" aria-label="Chapters"></nav>
+<button id="menu">Contents</button>
+<a id="plate" target="_blank" rel="noopener"><b></b><span></span></a>
+<dialog id="toc" aria-label="Contents"><h2>In this issue</h2><ol start="0"></ol></dialog>
+<p id="wait" role="status">Still inking that page</p>
+<button id="snd" aria-pressed="false">Sound <b>off</b></button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
