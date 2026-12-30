@@ -157,17 +157,17 @@ const chapterAt = t => Math.max(0, SEG.findLastIndex(g => t >= g[0])), AHEAD = i
 function nearest() {
   if (!worlds[want] && !busy[want]) return want
   const k = chapterAt(target); for (const i of [k, k + 1, k + 2, k + 3, k - 1]) if (i >= 0 && i < N && i <= k + AHEAD && !worlds[i] && !busy[i]) return i
-  return k >= N - 2 ? filled.findIndex((f, i) => !f && !worlds[i] && !busy[i]) : -1
+  return k >= N - 2 && !Object.keys(busy).some(i => busy[i] && !worlds[i]) ? filled.findIndex((f, i) => !f && !worlds[i] && !busy[i]) : -1
 }
 function putAway() {
   const k = chapterAt(target), now = needs(T)
   worlds.forEach((w, i) => {
     if (!w || !i || i === want || now.includes(i) || (i >= k - 2 && i <= k + AHEAD)) return
-    const drop = m => { for (const u of Object.values(m.uniforms || {})) for (const v of [u.value].flat()) if (v?.isTexture && !v.isRenderTargetTexture) v.dispose(); m.dispose() }
+    const drop = m => { for (const u of Object.values(m.uniforms || {})) for (const v of [u.value].flat()) if (v?.isTexture && !v.isRenderTargetTexture) { v.dispose(); if (v.image?.getContext) v.image.width = v.image.height = 0 } m.dispose() }
     w.scene.traverse(o => { o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.material) [o.material].flat().forEach(drop) }); drop(w.style); worlds[i] = null; busy[i] = null
   })
 }
-async function fill() { for (;;) { putAway(); const i = nearest(); if (i >= 0) await ink1(i).catch(e => { console.error('chapter ' + CH[i].id, e); return new Promise(r => setTimeout(r, 4000)).then(() => { busy[i] = null }) }); await new Promise(r => setTimeout(r, i < 0 ? 250 : 60)) } }
+async function fill() { for (;;) { let i = -1; try { putAway(); i = nearest() } catch (e) { console.error(e) } if (i >= 0) await ink1(i).catch(e => { console.error('chapter ' + CH[i].id, e); return new Promise(r => setTimeout(r, 4000)).then(() => { busy[i] = null }) }); await new Promise(r => setTimeout(r, i < 0 ? 250 : 60)) } }
 const fillRest = () => { fill(); fill() }
 
 async function start() {
